@@ -1,4 +1,4 @@
-STATE Map
+# STATE Map
 letter to color:
 O -> orange
 G -> green
@@ -15,7 +15,7 @@ OOOOOOOOO GGGGGGGGG RRRRRRRRR BBBBBBBBB WWWWWWWWW YYYYYYYYY
  front     right     back      left      top       bottom
 (spaces added for readability)
 
-MOVES Map
+# MOVES Map
 uppercase = clockwise, lowercase = anti-clockwise
 R -> Rotate the right face clockwise.
 r -> Rotate the right face anti-clockwise.
