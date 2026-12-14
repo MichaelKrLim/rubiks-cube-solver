@@ -46,18 +46,23 @@ function turn({
     new Vector3(0, 1, 0),
     new Vector3(0, 0, 1),
   ];
+
   const q = new Quaternion().setFromAxisAngle(
     axes[axis],
     (Math.PI / 2) * direction,
-  );
+  ); // create the rotation based on the axis and direction
 
   return state.map((cube) => {
     if (cube.position[axis] != layer) {
+      // if it's not on this layer, don't modify
       return cube;
     }
+
+    // apply the position and rotation mutations
     const newPosition = new Vector3(...cube.position).applyQuaternion(q);
     const newRotation = new Quaternion(...cube.rotation).premultiply(q);
 
+    // round new position to avoid floating point issues
     return {
       ...cube,
       position: [
