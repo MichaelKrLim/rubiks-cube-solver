@@ -1,4 +1,5 @@
 import { Vector3, Quaternion } from "three";
+import { movesMap } from "./moves";
 
 export interface SingleCubeState {
   position: [number, number, number];
@@ -71,4 +72,30 @@ export function turn({
       rotation: newRotation,
     };
   });
+}
+
+export function doAlgorithm({
+  state,
+  notation,
+}: {
+  state: SingleCubeState[];
+  notation: string;
+}): SingleCubeState[] {
+  const moves = Array.from(notation).flatMap((notation) => {
+    const move = movesMap.get(notation);
+    if (move == undefined) {
+      return [];
+    }
+
+    return [{ ...move }];
+  });
+
+  moves.forEach((move) => {
+    state = turn({
+      state: state,
+      activeMove: move,
+    });
+  });
+
+  return state;
 }

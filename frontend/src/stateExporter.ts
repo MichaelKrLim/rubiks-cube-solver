@@ -5,6 +5,8 @@ import type { SingleCubeState } from "./cube";
 // top: looking down at it, the edge next to back is the top row.
 // bottom: looking up at it, the edge next to front is the top row.
 
+export const SOLVED = "GGGGGGGGGOOOOOOOOOBBBBBBBBBRRRRRRRRRWWWWWWWWWYYYYYYYYY";
+
 export interface FaceVectors {
   normal: Vector3; // direction the face points
   right: Vector3; // direction from left to right
@@ -101,7 +103,6 @@ export function exportState(state: SingleCubeState[]) {
 
   const finalState = colours.join("");
 
-  console.log(finalState);
   if (finalState.length !== 54) {
     throw new Error("export length is not 54");
   }
