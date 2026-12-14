@@ -3,6 +3,16 @@ import { axes, type ActiveMove, type SingleCubeState } from "./cube";
 import { BoxGeometry, Group, MeshStandardMaterial } from "three";
 import { useFrame } from "@react-three/fiber";
 
+const MOVE_DURATION = 0.3;
+
+function quadraticEaseInOut(p: number) {
+  if (p < 0.5) {
+    return 2 * p * p;
+  } else {
+    return -2 * p * p + 4 * p - 1;
+  }
+}
+
 const black = new MeshStandardMaterial({ color: "black" });
 const red = new MeshStandardMaterial({ color: "red" });
 const orange = new MeshStandardMaterial({ color: "orange" });
@@ -55,7 +65,7 @@ function RubiksCube({
   const moveGroupRef = useRef<Group>(null);
   const lastMoveRef = useRef<ActiveMove | null>(null);
   const doneRef = useRef(false);
-  const angle = useRef(0);
+  const progress = useRef(0);
 
   let moveGroup: SingleCubeState[] = [];
   let otherGroup: SingleCubeState[] = state;
@@ -76,7 +86,8 @@ function RubiksCube({
 
     if (activeMove !== lastMoveRef.current) {
       // new move
-      angle.current = 0;
+
+      progress.current = 0;
       lastMoveRef.current = activeMove;
       doneRef.current = false;
     }
@@ -86,23 +97,18 @@ function RubiksCube({
       return;
     }
 
-    const speed = Math.PI * 2;
+    progress.current = Math.min(progress.current + delta / MOVE_DURATION, 1);
 
-    // incrementally add to the angle of the side
-    let newAngle = angle.current + delta * speed * activeMove.direction;
+    const eased = quadraticEaseInOut(progress.current);
 
-    if (Math.abs(newAngle) > Math.PI / 2) {
-      newAngle = (Math.PI / 2) * activeMove.direction;
-    }
-
-    angle.current = newAngle;
+    const newAngle = (Math.PI / 2) * activeMove.direction * eased;
 
     moveGroupRef.current.setRotationFromAxisAngle(
       axes[activeMove.axis],
-      angle.current,
+      newAngle,
     );
 
-    if (Math.abs(angle.current) >= Math.PI / 2) {
+    if (progress.current >= 1) {
       onMoveComplete();
       doneRef.current = true;
     }
