@@ -11,6 +11,7 @@ import {
 } from "./cube";
 import { Button } from "../components/ui/button";
 import { movesMap } from "./moves";
+import { exportState } from "./stateExporter";
 
 const moves = "RUrurFRRuruRUrf";
 
@@ -85,6 +86,15 @@ function App() {
           }}
         >
           run
+        </Button>
+
+        <Button
+          key="export"
+          onClick={() => {
+            exportState(cubeState);
+          }}
+        >
+          export
         </Button>
       </div>
     </div>
