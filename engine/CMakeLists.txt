@@ -10,7 +10,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(common
-	
+
 )
 
 file(GLOB test_sources CONFIGURE_DEPENDS tests/*.cpp tests/*.hpp tests/*.cc tests/*.h)
@@ -22,6 +22,10 @@ add_executable(tests
 
 add_executable(engine src/main.cpp
 	${common}
+	src/Enum_map.h
+	src/Cube.h
+	src/Enums.h
+	src/Move.h
 )
 
 target_compile_options(engine PRIVATE -Wall -Wextra -pedantic -fmax-errors=1)
