@@ -9,6 +9,8 @@ import {
   type ActiveMove,
   turn,
 } from "./cube";
+import { Button } from "../components/ui/button";
+import { movesMap } from "./moves";
 
 function App() {
   const [cubeState, setCubeState] =
@@ -29,7 +31,7 @@ function App() {
   }
 
   return (
-    <div className="h-screen w-screen">
+    <div className="relative h-screen w-screen">
       <Canvas camera={{ position: [3, 3, 5], fov: 70 }}>
         <ambientLight intensity={0.5} />
         <directionalLight position={[2, 5, 3]} intensity={1} />
@@ -43,24 +45,22 @@ function App() {
           <GizmoViewport />
         </GizmoHelper>
       </Canvas>
-      <button
-        onClick={() => {
-          if (activeMove == null) {
-            setActiveMove({ axis: 0, layer: 1, direction: 1 });
-          }
-        }}
-      >
-        turn
-      </button>
-      <button
-        onClick={() => {
-          if (activeMove == null) {
-            setActiveMove({ axis: 0, layer: 1, direction: -1 });
-          }
-        }}
-      >
-        turn
-      </button>
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 pointer-events-none">
+        {[...movesMap].map(([notation, move]) => {
+          return (
+            <Button
+              key={notation}
+              onClick={() => {
+                if (activeMove == null) {
+                  setActiveMove(move);
+                }
+              }}
+            >
+              {notation}
+            </Button>
+          );
+        })}
+      </div>
     </div>
   );
 }
