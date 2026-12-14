@@ -2,7 +2,7 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { GizmoHelper, GizmoViewport } from "@react-three/drei";
 import RubiksCube from "./RubiksCube";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   type SingleCubeState,
   createSolvedCube,
@@ -12,11 +12,14 @@ import {
 import { Button } from "../components/ui/button";
 import { movesMap } from "./moves";
 
+const moves = "RUrurFRRuruRUrf";
+
 function App() {
   const [cubeState, setCubeState] =
     useState<SingleCubeState[]>(createSolvedCube);
 
   const [activeMove, setActiveMove] = useState<ActiveMove | null>(null);
+  const [queue, setQueue] = useState<ActiveMove[]>([]);
 
   function onMoveComplete() {
     if (activeMove) {
@@ -29,6 +32,14 @@ function App() {
       setActiveMove(null);
     }
   }
+
+  useEffect(() => {
+    if (activeMove == null && queue.length > 0) {
+      const nextMove = queue[0];
+      setActiveMove(nextMove);
+      setQueue((q) => q.slice(1));
+    }
+  }, [activeMove, queue]);
 
   return (
     <div className="relative h-screen w-screen">
@@ -45,21 +56,36 @@ function App() {
           <GizmoViewport />
         </GizmoHelper>
       </Canvas>
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 pointer-events-none">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 ">
         {[...movesMap].map(([notation, move]) => {
           return (
             <Button
               key={notation}
               onClick={() => {
-                if (activeMove == null) {
-                  setActiveMove(move);
-                }
+                setQueue((q) => [...q, { ...move }]);
               }}
             >
               {notation}
             </Button>
           );
         })}
+        <Button
+          key="run"
+          onClick={() => {
+            setQueue(
+              Array.from(moves).flatMap((notation) => {
+                const move = movesMap.get(notation);
+                if (move == undefined) {
+                  return [];
+                }
+
+                return [{ ...move }];
+              }),
+            );
+          }}
+        >
+          run
+        </Button>
       </div>
     </div>
   );
