@@ -63,3 +63,17 @@ Each move turns one face by a quarter turn.
 | `b` | Back | Anti-clockwise |
 
 Clockwise and anti-clockwise are as seen when looking directly at that face.
+
+Sequence diagram :
+title Rubiks cube project
+
+Frontend->Backend: POST/JSON: SolveRequest
+note over Backend, Frontend: SolveRequest: \n state: str \n (exactly 54 chars, \n only consisting of : 'OGBYWR'\n letters)
+box over Backend: calls solve(SolveRequest.state)
+Backend->Solver: String of 54 chars
+Solver -->Backend: String of moves
+box over Backend:converts string to SolveResponse
+note over Backend, Frontend: SolveResponse: \n moves: str \n (no fixed length, \n only consisting of \n 'RrLlUuDdFfBb' letters)
+Backend-->Frontend: JSON reponse body: SolveResponse.moves
+
+
