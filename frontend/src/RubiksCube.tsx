@@ -35,7 +35,7 @@ function SingleCube({ state }: { state: SingleCubeState }) {
   );
   return (
     <mesh
-      position={[x * 1.05, y * 1.05, z * 1.05]}
+      position={[x * 1.01, y * 1.01, z * 1.01]}
       quaternion={state.rotation}
       material={materials}
       geometry={boxGeometry}
