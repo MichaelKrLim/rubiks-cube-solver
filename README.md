@@ -10,8 +10,10 @@ R -> red
 54 character string, each letter representing one square of the rubiks cube:
  - from left to right, top to bottom for squares
  - first 9 characters is front face, next three sets of 9 are side faces moving clockwise around the cube, penultimate 9 chars is the top face, and final 9 is the bottom
-e.g. OOOOOOOOOGGGGGGGGGBBBBBBBBBYYYYYYYYYWWWWWWWWWRRRRRRRRR
-
+e.g.
+OOOOOOOOO GGGGGGGGG RRRRRRRRR BBBBBBBBB WWWWWWWWW YYYYYYYYY
+ front     right     back      left      top       bottom
+(spaces added for readability)
 
 MOVES Map
 uppercase = clockwise, lowercase = anti-clockwise
