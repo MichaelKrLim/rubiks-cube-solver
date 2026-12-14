@@ -20,6 +20,7 @@ The cube state is a **54-character string**. Each character is one sticker.
 - Stickers on each face are read **left to right, top to bottom**.
 - Faces are stored in this order, 9 characters each:
 - Left and right from a persons perspective looking at the cube infront of them.
+
 | Characters | Face |
 |:----------:|------|
 | 1-9 | Front |
@@ -32,10 +33,11 @@ The cube state is a **54-character string**. Each character is one sticker.
 
 A solved cube:
 ```
-OOOOOOOOO GGGGGGGGG RRRRRRRRR BBBBBBBBB WWWWWWWWW YYYYYYYYY
+OOOOOOOOO BBBBBBBBB RRRRRRRRR GGGGGGGGG WWWWWWWWW YYYYYYYYY
   Front     Left     Back      Right      Top       Bottom
 ```
 (spaces for readability)
+
 ---
 
 ## Moves
