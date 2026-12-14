@@ -1,31 +1,71 @@
-# STATE Map
-letter to color:
-O -> orange
-G -> green
-B -> blue
-Y -> yellow
-W -> white
-R -> red
+# Rubik's Cube: State and Move Format
 
-54 character string, each letter representing one square of the rubiks cube:
- - from left to right, top to bottom for squares
- - first 9 characters is front face, next three sets of 9 are side faces moving clockwise around the cube, penultimate 9 chars is the top face, and final 9 is the bottom
-e.g.
+## State
+
+The cube state is a **54-character string**. Each character is one sticker.
+
+### Colour map
+
+| Letter | Colour |
+|:------:|--------|
+| `O` | Orange |
+| `G` | Green |
+| `B` | Blue |
+| `Y` | Yellow |
+| `W` | White |
+| `R` | Red |
+
+### Layout
+
+- Stickers on each face are read **left to right, top to bottom**.
+- Faces are stored in this order, 9 characters each:
+
+| Characters | Face | Notes |
+|:----------:|------|-------|
+| 1-9 | Front | |
+| 10-18 | Side 1 | First side face, moving clockwise around the cube |
+| 19-27 | Side 2 | Second side face |
+| 28-36 | Side 3 | Third side face |
+| 37-45 | Top | Penultimate 9 characters |
+| 46-54 | Bottom | Final 9 characters |
+
+### Example
+
+A solved cube:
+
+```
+OOOOOOOOOGGGGGGGGGRRRRRRRRRBBBBBBBBBWWWWWWWWWYYYYYYYYY
+```
+
+The same string split into faces (spaces added for readability only):
+
+```
 OOOOOOOOO GGGGGGGGG RRRRRRRRR BBBBBBBBB WWWWWWWWW YYYYYYYYY
- front     right     back      left      top       bottom
-(spaces added for readability)
+  front     right     back      left      top       bottom
+```
 
-# MOVES Map
-uppercase = clockwise, lowercase = anti-clockwise
-R -> Rotate the right face clockwise.
-r -> Rotate the right face anti-clockwise.
-L ->Rotate the left face clockwise.
-l -> Rotate the left face anti-clockwise.
-U -> Rotate the upper face clockwise.
-u -> Rotate the upper face anti-clockwise.
-D ->Rotate the bottom face clockwise.
-d -> Rotate the bottom face anticlockwise.
-F -> Rotate the front face clockwise.
-f -> Rotate the front face anti-clockwise.
-B -> Rotate the back face clockwise.
-b -> Rotate the back face anti-clockwise
+---
+
+## Moves
+
+Each move turns one face by a quarter turn.
+
+- **Uppercase** letter = clockwise
+- **Lowercase** letter = anti-clockwise
+
+| Move | Face | Direction |
+|:----:|------|-----------|
+| `R` | Right | Clockwise |
+| `r` | Right | Anti-clockwise |
+| `L` | Left | Clockwise |
+| `l` | Left | Anti-clockwise |
+| `U` | Upper | Clockwise |
+| `u` | Upper | Anti-clockwise |
+| `D` | Bottom | Clockwise |
+| `d` | Bottom | Anti-clockwise |
+| `F` | Front | Clockwise |
+| `f` | Front | Anti-clockwise |
+| `B` | Back | Clockwise |
+| `b` | Back | Anti-clockwise |
+
+Clockwise and anti-clockwise are as seen when looking directly at that face.
