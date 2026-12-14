@@ -33,8 +33,8 @@ The cube state is a **54-character string**. Each character is one sticker.
 
 A solved cube:
 ```
-OOOOOOOOO BBBBBBBBB RRRRRRRRR GGGGGGGGG WWWWWWWWW YYYYYYYYY
-  Front     Left     Back      Right      Top       Bottom
+GGGGGGGGG OOOOOOOOO BBBBBBBBB RRRRRRRRR WWWWWWWWW YYYYYYYYY
+  Front     Left      Back      Right      Top     Bottom
 ```
 (spaces for readability)
 
