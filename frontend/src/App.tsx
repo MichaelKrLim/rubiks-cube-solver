@@ -1,49 +1,99 @@
 import { Canvas } from "@react-three/fiber";
+import { Quaternion, Vector3 } from "three";
 import { OrbitControls } from "@react-three/drei";
 import { GizmoHelper, GizmoViewport } from "@react-three/drei";
+import RubiksCube from "./RubiksCube";
+import { useState } from "react";
 
-function SingleCube({ x, y, z }: { x: number; y: number; z: number }) {
-  return (
-    <mesh key={`${x},${y},${z}`} position={[x * 1.05, y * 1.05, z * 1.05]}>
-      <boxGeometry args={[1, 1, 1]} />
-
-      {x == 1 && <meshStandardMaterial attach="material-0" color="red" />}
-      {x == -1 && <meshStandardMaterial attach="material-1" color="orange" />}
-      {y == 1 && <meshStandardMaterial attach="material-2" color="white" />}
-      {y == -1 && <meshStandardMaterial attach="material-3" color="yellow" />}
-      {z == 1 && <meshStandardMaterial attach="material-4" color="green" />}
-      {z == -1 && <meshStandardMaterial attach="material-5" color="blue" />}
-    </mesh>
-  );
+export interface SingleCubeState {
+  position: [number, number, number];
+  homePosition: [number, number, number];
+  rotation: Quaternion;
 }
 
-function App() {
-  const positions: [number, number, number][] = [];
-
+function createSolvedCube(): SingleCubeState[] {
+  const positions: SingleCubeState[] = [];
   for (const x of [-1, 0, 1]) {
     for (const y of [-1, 0, 1]) {
       for (const z of [-1, 0, 1]) {
         if (!(x == 0 && y == 0 && z == 0)) {
-          positions.push([x, y, z]);
+          positions.push({
+            position: [x, y, z],
+            homePosition: [x, y, z],
+            rotation: new Quaternion(),
+          });
         }
       }
     }
   }
+  return positions;
+}
+
+function turn({
+  state,
+  axis,
+  layer,
+  direction,
+}: {
+  state: SingleCubeState[];
+  axis: number;
+  layer: number;
+  direction: number;
+}): SingleCubeState[] {
+  // axis is an index, 0=x, 1=y, 2=z
+  const axes = [
+    new Vector3(1, 0, 0),
+    new Vector3(0, 1, 0),
+    new Vector3(0, 0, 1),
+  ];
+  const q = new Quaternion().setFromAxisAngle(
+    axes[axis],
+    (Math.PI / 2) * direction,
+  );
+
+  return state.map((cube) => {
+    if (cube.position[axis] != layer) {
+      return cube;
+    }
+    const newPosition = new Vector3(...cube.position).applyQuaternion(q);
+    const newRotation = new Quaternion(...cube.rotation).premultiply(q);
+
+    return {
+      ...cube,
+      position: [
+        Math.round(newPosition.x),
+        Math.round(newPosition.y),
+        Math.round(newPosition.z),
+      ],
+      rotation: newRotation,
+    };
+  });
+}
+
+function App() {
+  const [cubeState, setCubeState] =
+    useState<SingleCubeState[]>(createSolvedCube);
+
   return (
     <div className="h-screen w-screen">
-      <Canvas camera={{ position: [3, 3, 5], fov: 50 }}>
+      <Canvas camera={{ position: [3, 3, 5], fov: 70 }}>
         <ambientLight intensity={0.5} />
         <directionalLight position={[2, 5, 3]} intensity={1} />
-        <mesh>
-          {positions.map(([x, y, z]) => (
-            <SingleCube x={x} y={y} z={z} />
-          ))}
-        </mesh>
+        <RubiksCube state={cubeState} />
         <OrbitControls />
         <GizmoHelper alignment="bottom-right" margin={[80, 80]}>
           <GizmoViewport />
         </GizmoHelper>
       </Canvas>
+      <button
+        onClick={() => {
+          setCubeState((s) =>
+            turn({ state: s, axis: 0, layer: 1, direction: 1 }),
+          );
+        }}
+      >
+        turn
+      </button>
     </div>
   );
 }
