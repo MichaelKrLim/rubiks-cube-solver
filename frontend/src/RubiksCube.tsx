@@ -14,12 +14,12 @@ function quadraticEaseInOut(p: number) {
 }
 
 const black = new MeshStandardMaterial({ color: "black" });
-const red = new MeshStandardMaterial({ color: "red" });
-const orange = new MeshStandardMaterial({ color: "orange" });
-const white = new MeshStandardMaterial({ color: "white" });
-const yellow = new MeshStandardMaterial({ color: "yellow" });
-const green = new MeshStandardMaterial({ color: "green" });
-const blue = new MeshStandardMaterial({ color: "blue" });
+const red = new MeshStandardMaterial({ color: "#E60000" });
+const orange = new MeshStandardMaterial({ color: "#FF5900" });
+const white = new MeshStandardMaterial({ color: "#e0e0e0" });
+const yellow = new MeshStandardMaterial({ color: "#FFD500" });
+const green = new MeshStandardMaterial({ color: "#00B554" });
+const blue = new MeshStandardMaterial({ color: "#0047BF" });
 
 const boxGeometry = new BoxGeometry(1, 1, 1);
 

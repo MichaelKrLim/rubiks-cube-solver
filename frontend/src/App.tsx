@@ -1,5 +1,5 @@
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
+import { Environment, OrbitControls } from "@react-three/drei";
 import { GizmoHelper, GizmoViewport } from "@react-three/drei";
 import RubiksCube from "./RubiksCube";
 import { useEffect, useState } from "react";
@@ -12,6 +12,7 @@ import {
 import { Button } from "../components/ui/button";
 import { movesMap } from "./moves";
 import { exportState } from "./stateExporter";
+import { NeutralToneMapping } from "three";
 
 const moves = "RUrurFRRuruRUrf";
 
@@ -44,9 +45,17 @@ function App() {
 
   return (
     <div className="relative h-screen w-full">
-      <Canvas camera={{ position: [3, 3, 5], fov: 70 }}>
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[2, 5, 3]} intensity={1} />
+      <Canvas
+        camera={{ position: [4, 4, 6], fov: 70 }}
+        gl={{ toneMapping: NeutralToneMapping }}
+      >
+        <color attach="background" args={["#1c1c1c"]} />
+        <directionalLight position={[2, 0, 0]} intensity={3} />
+        <directionalLight position={[0, 2, 0]} intensity={3} />
+        <directionalLight position={[0, 0, 2]} intensity={3} />
+        <directionalLight position={[-2, 0, 0]} intensity={3} />
+        <directionalLight position={[0, -2, 0]} intensity={3} />
+        <directionalLight position={[0, 0, -2]} intensity={3} />
         <RubiksCube
           state={cubeState}
           activeMove={activeMove}
@@ -62,6 +71,7 @@ function App() {
           return (
             <Button
               key={notation}
+              variant="secondary"
               onClick={() => {
                 setQueue((q) => [...q, { ...move }]);
               }}
@@ -72,6 +82,7 @@ function App() {
         })}
         <Button
           key="run"
+          variant="secondary"
           onClick={() => {
             setQueue(
               Array.from(moves).flatMap((notation) => {
@@ -90,6 +101,7 @@ function App() {
 
         <Button
           key="export"
+          variant="secondary"
           onClick={() => {
             exportState(cubeState);
           }}
