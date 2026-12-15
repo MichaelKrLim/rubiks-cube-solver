@@ -35,7 +35,8 @@ Looking at the face (9 char block indexed 0-8):
 | 19-27 | Back |
 | 28-36 | Right | 
 | 37-45 | Top | 
-| 46-54 | Bottom | 
+| 46-54 | Bottom |
+
 ### Example
 
 A solved cube:
@@ -82,5 +83,3 @@ Solver -->Backend: String of moves
 box over Backend:converts string to SolveResponse
 note over Backend, Frontend: SolveResponse: \n moves: str \n (no fixed length, \n only consisting of \n 'RrLlUuDdFfBb' letters)
 Backend-->Frontend: JSON reponse body: SolveResponse.moves
-
-
