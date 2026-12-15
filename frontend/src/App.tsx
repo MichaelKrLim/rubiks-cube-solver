@@ -43,7 +43,7 @@ function App() {
   }, [activeMove, queue]);
 
   return (
-    <div className="relative h-screen w-screen">
+    <div className="relative h-full w-full">
       <Canvas camera={{ position: [3, 3, 5], fov: 70 }}>
         <ambientLight intensity={0.5} />
         <directionalLight position={[2, 5, 3]} intensity={1} />
