@@ -71,7 +71,6 @@ function App() {
           return (
             <Button
               key={notation}
-              variant="secondary"
               onClick={() => {
                 setQueue((q) => [...q, { ...move }]);
               }}
@@ -82,7 +81,6 @@ function App() {
         })}
         <Button
           key="run"
-          variant="secondary"
           onClick={() => {
             setQueue(
               Array.from(moves).flatMap((notation) => {
@@ -101,7 +99,6 @@ function App() {
 
         <Button
           key="export"
-          variant="secondary"
           onClick={() => {
             exportState(cubeState);
           }}
