@@ -18,7 +18,7 @@ class Enum_map
 	{
 		Enum_map result;
 		for (std::size_t i{0}; i < number_of_values; ++i)
-			result[i] = value;
+			result.data[i] = value;
 		return result;
 	}
 

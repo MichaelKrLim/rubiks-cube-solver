@@ -1,2 +1,4 @@
 build/
 src/compile_commands.json
+.cache/
+src/.cache/

@@ -10,25 +10,24 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(common
-
-)
-
-file(GLOB test_sources CONFIGURE_DEPENDS tests/*.cpp tests/*.hpp tests/*.cc tests/*.h)
-add_executable(tests
-	${test_sources}
-	${common_sources}
-	tests/main.cpp
-)
-
-add_executable(engine src/main.cpp
-	${common}
 	src/Enum_map.h
 	src/Cube.h
 	src/Enums.h
 	src/Move.h
 )
 
-target_compile_options(engine PRIVATE -Wall -Wextra -pedantic -fmax-errors=1)
+file(GLOB test_sources CONFIGURE_DEPENDS tests/*.cpp tests/*.hpp tests/*.cc tests/*.h)
+add_executable(tests
+	${test_sources}
+	${common}
+)
+
+add_executable(engine src/main.cpp
+	${common}
+)
+
+target_compile_options(engine PRIVATE -Wall -Wextra -pedantic -Wfatal-errors)
+target_compile_options(tests PRIVATE -Wall -Wextra -pedantic -Wfatal-errors)
 
 CPMAddPackage("gh:doctest/doctest@2.5.3")
 
