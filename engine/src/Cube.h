@@ -1,21 +1,107 @@
 #include "Enums.h"
+#include "Move.h"
 
 #include <cstdint>
 #include <utility>
 
 class Cube
 {
+	private:
+
+	constexpr static std::uint8_t compute_edge_shift(Edge edge)       noexcept { return std::to_underlying(edge)*single_edge_data_bit_width; }
+	constexpr static std::uint8_t compute_corner_shift(Corner corner) noexcept { return std::to_underlying(corner)*single_corner_data_bit_width; }
+
 	public:
 
-	bool solved() const noexcept
+	constexpr bool solved() const noexcept
 	{
 		return edge_data == solved_edges && corner_data == solved_corners;
 	}
 
+	// TODO: kill overwritten and potentially swich to triple swap
+	constexpr void apply(Move move) noexcept
+	{
+		const auto& twist = move_map[move];
+		std::uint8_t overwritten = get_data_of(static_cast<Edge>(twist[3].to));
+		for(std::size_t i = 0; i<4; ++i)
+		{
+			[[maybe_unused]] Edge from = static_cast<Edge>(twist[i].from), to = static_cast<Edge>(twist[i].to);
+			std::uint8_t temp = get_data_of(to);
+			set_data(to, overwritten);
+			overwritten=temp;
+		}
+
+		const bool is_F_or_B = move==Move::F || move==Move::f || move==Move::B || move==Move::b;
+		if(is_F_or_B)
+		{
+			std::uint64_t bits_to_toggle = 0ULL;
+			for(std::size_t i = 0; i<4; ++i)
+				bits_to_toggle |= (0b10000 << compute_edge_shift(static_cast<Edge>(twist[i].to)));
+			edge_data ^= bits_to_toggle;
+		}
+
+		overwritten = get_data_of(static_cast<Corner>(twist.back().to));
+		for(std::size_t i = 4; i<8; ++i)
+		{
+			[[maybe_unused]] Corner from = static_cast<Corner>(twist[i].from), to = static_cast<Corner>(twist[i].to);
+			std::uint8_t temp = get_data_of(to);
+			set_data(to, overwritten);
+			overwritten=temp;
+		}
+
+		if(is_F_or_B || move==Move::L || move==Move::l || move==Move::R || move==Move::r)
+		{
+			for(std::size_t i = 4; i<8; ++i)
+			{
+				const auto change_in_orientation = i%2==0? 1 : 2;
+
+				Corner new_location = static_cast<Corner>(twist[i].to);
+				std::uint8_t old_data = get_data_of(new_location);
+				std::uint8_t orientation_id = old_data >> 3;
+				std::uint8_t new_orientation_id = (orientation_id+change_in_orientation) % 3;
+				std::uint8_t new_data = (old_data & 0b00111) | new_orientation_id << 3;
+				set_data(new_location, new_data);
+			}
+		}
+	}
+
+	constexpr static Cube cube_after(const Cube& cube, Move move) noexcept
+	{
+		Cube moved(cube);
+		moved.apply(move);
+		return moved;
+	}
+
 	private:
 
-	std::uint8_t get_data_of(Edge edge)     { return edge_data   | (0b11111ULL << std::to_underlying(edge)); }
-	std::uint8_t get_data_of(Corner corner) { return corner_data | (0b11111ULL << std::to_underlying(corner)); }
+	constexpr static auto single_corner_data_bit_width = 5;
+	constexpr static auto single_edge_data_bit_width   = 5;
+	constexpr static std::uint8_t mask = 0b11111ULL;
+
+	constexpr std::uint8_t get_data_of(Edge edge) noexcept 
+	{
+		const auto shift = compute_edge_shift(edge);
+		return (edge_data | (mask << shift)) >> shift;
+	}
+	constexpr std::uint8_t get_data_of(Corner corner) noexcept
+	{
+		const auto shift = compute_corner_shift(corner);
+		return (corner_data | (mask << shift)) >> shift;
+	}
+
+	constexpr void set_data(Edge edge, std::uint8_t single_edge_data) noexcept
+	{
+		const auto shift = compute_edge_shift(edge);
+		edge_data &= ((~mask) << shift);
+		edge_data |= (single_edge_data << (shift));
+	}
+
+	constexpr void set_data(Corner corner, std::uint8_t single_corner_data) noexcept
+	{
+		const auto shift = compute_corner_shift(corner);
+		corner_data &= ((~mask) << shift);
+		corner_data |= (single_corner_data << shift);
+	}
 
 	// both edges and corners are ordered in the same way as their enums, wasted bits from the left, ids count up from the right
 
@@ -40,7 +126,7 @@ class Cube
 		std::uint64_t solved = 0ULL;
 		for(std::size_t i = 0; i<8; ++i)
 		{
-			std::uint64_t corner = i | (0b10 << 3);
+			std::uint64_t corner = i | (0b00 << 3); // orientation id of 0 is an oriented corner
 			solved |= corner << (i*5);
 		}
 		return solved;
