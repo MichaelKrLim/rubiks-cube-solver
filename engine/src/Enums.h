@@ -65,11 +65,18 @@ enum class Face : std::uint16_t
 	B
 };
 
-constexpr std::array<Move, 2> moves_for(Face face) noexcept
+constexpr Move clockwise_move(Face face) noexcept
 {
-	Move clockwise = static_cast<Move>(std::to_underlying(face) * 2);
-	Move anticlockwise = static_cast<Move>(std::to_underlying(clockwise) + 1);
-	return std::array{clockwise, anticlockwise};
+	return static_cast<Move>(std::to_underlying(face) * 2);
+}
+
+constexpr Move reverse_of(Move move) noexcept
+{
+	const auto move_val = std::to_underlying(move);
+	if(move_val%2==0)
+		return static_cast<Move>(move_val+1);
+	else
+		return static_cast<Move>(move_val-1);
 }
 
 constexpr bool is_anticlockwise(Move move) noexcept
