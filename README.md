@@ -22,9 +22,11 @@ The cube state is a **54-character string**. Each character is one sticker.
 - Left and right from a persons perspective looking at the cube infront of them.
 
 Looking at the face (9 char block indexed 0-8):
+```
 0 1 2   ->  TL corner, T edge,  TR corner
 3 4 5   ->  L edge,    Center,  R edge
 6 7 8   ->  BL corner, B edge,  BR corner
+```
 
 | Characters | Face |
 |:----------:|------|
