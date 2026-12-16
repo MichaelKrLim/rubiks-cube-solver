@@ -1,5 +1,5 @@
-#ifndef Enum_map_h_INCLUDED
-#define Enum_map_h_INCLUDED
+#ifndef Enum_map_hpp_INCLUDED
+#define Enum_map_hpp_INCLUDED
 
 #include <array>
 #include <type_traits>
@@ -52,4 +52,4 @@ template <typename enum_type, typename mapped_type>
 using Enum_map_from_size =
 	Enum_map<enum_type, mapped_type, std::to_underlying(enum_type::size)>;
 
-#endif // Enum_map_h_INCLUDED
+#endif // Enum_map_hpp_INCLUDED
