@@ -1,6 +1,22 @@
 import { Vector3, Quaternion } from "three";
 import { movesMap } from "./moves";
 
+export type CubeFace = "U" | "F" | "R" | "B" | "L" | "D";
+export type StickerColour = "G" | "R" | "B" | "O" | "W" | "Y";
+export type Sticker = {
+  face: CubeFace;
+  colour: StickerColour;
+};
+
+export const faceColourMap: Record<CubeFace, StickerColour> = {
+  U: "W",
+  F: "G",
+  R: "R",
+  B: "B",
+  L: "O",
+  D: "Y",
+};
+
 export interface SingleCubeState {
   position: [number, number, number];
   homePosition: [number, number, number];

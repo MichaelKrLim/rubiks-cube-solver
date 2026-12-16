@@ -13,6 +13,7 @@ import { Button } from "../components/ui/button";
 import { movesMap } from "./moves";
 import { exportState } from "./stateExporter";
 import { NeutralToneMapping } from "three";
+import { CubeScanner } from "./scanner/CubeScanner";
 
 const moves = "RUrurFRRuruRUrf";
 
@@ -98,6 +99,9 @@ function App() {
         >
           export
         </Button>
+      </div>
+      <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 ">
+        <CubeScanner></CubeScanner>
       </div>
     </div>
   );
