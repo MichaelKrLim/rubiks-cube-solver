@@ -1,3 +1,9 @@
 #include <iostream>
 
-int main() { std::cout << "hello world!"; }
+using namespace std;
+
+int main()
+{
+	cout << "Hello world!" << endl;
+	return 0;
+}
