@@ -104,14 +104,15 @@ class Cube
 
 			// Add score if in correct position
 			score +=
-				((static_cast<Corner>(data & data_mask) == vertex) && oriented);
+				((static_cast<decltype(vertex)>(data & data_mask) == vertex) &&
+				 oriented);
 		};
 
 		for (const auto corner : all_corners)
 			score_of(corner, 3, 0b00111);
 
 		for (const auto edge : all_edges)
-			score_of(corner, 4, 0b01111);
+			score_of(edge, 4, 0b01111);
 
 		return score;
 	}
