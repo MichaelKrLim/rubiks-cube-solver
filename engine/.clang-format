@@ -5,3 +5,4 @@ TabWidth: 4
 BreakBeforeBraces: Allman
 AccessModifierOffset: 0
 EmptyLineAfterAccessModifier: Always
+ColumnLimit: 100
