@@ -1,31 +1,27 @@
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, ValidationError
 app = FastAPI()
-import cubesolver
-
+from solver_stub import cubesolver
 
 class SolveRequest(BaseModel):
     state: str = Field(min_length=54, max_length=54, pattern="^[OGBYWR]+$")
 
     @field_validator("state")
     @classmethod
-    def check_nine_of_each_char(state):
+    def check_nine_of_each_char(cls, state):
         invalid = [letter for letter in "OGBYWR" if state.count(letter) != 9]
         if invalid:
             raise ValueError("Each color must appear exactly 9 times.")
-        else:
-            return state
+        return state
 
 class SolveResponse(BaseModel):
-    moves: str = Field(pattern="^[RrLlUuDdFfBb]+$")
+    # allows an empty string (cube already solved)
+    moves: str = Field(pattern="^[RrLlUuDdFfBb]*$")
 
 def run_solver(state):
-    try: 
-        result = cubesolver.solve(state)
-    except ValueError as e:
-        print(e)
-    return result
-
+    result = cubesolver(state)
+    return SolveResponse(moves=result)
+    
 @app.get("/")
 def home():
     return "Hello world"
@@ -33,13 +29,10 @@ def home():
 @app.post("/solve", response_model=SolveResponse)
 def solve(request: SolveRequest):
     try:
-        result = run_solver(request.state)
+        return run_solver(request.state)
+    except ValidationError:
+        raise HTTPException(500, "Solver returned invalid output")
     except ValueError as e:
         raise HTTPException(400, str(e))
     except RuntimeError as e:
         raise HTTPException(422, str(e))
-    return {"moves": result.moves}
-
-
-
-    
