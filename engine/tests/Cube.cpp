@@ -5,8 +5,8 @@
 #include <span>
 #include <vector>
 
-#include "../src/Cube.hpp"
-#include "../src/Move.hpp"
+#include "../src/lib/Cube.hpp"
+#include "../src/lib/Move.hpp"
 
 namespace
 {
