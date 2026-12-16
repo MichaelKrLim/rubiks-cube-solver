@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
 
-git ls-files '*.cpp' '*.hpp' | xargs clang-format -i
+find src -iname '*.hpp' -o -iname '*.cpp' | xargs clang-format -i
+
