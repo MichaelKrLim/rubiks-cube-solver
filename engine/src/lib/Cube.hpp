@@ -90,6 +90,32 @@ class Cube
 		return moved;
 	}
 
+	constexpr int evaluate() noexcept
+	{
+		int score = 0;
+
+		auto score_of = [&](auto vertex, int orientation_bit, int data_mask)
+		{
+			std::uint8_t data = get_data_of(vertex);
+
+			// Add score if oriented
+			bool oriented = ((data >> orientation_bit) == 0);
+			score += oriented;
+
+			// Add score if in correct position
+			score +=
+				((static_cast<Corner>(data & data_mask) == vertex) && oriented);
+		};
+
+		for (const auto corner : all_corners)
+			score_of(corner, 3, 0b00111);
+
+		for (const auto edge : all_edges)
+			score_of(corner, 4, 0b01111);
+
+		return score;
+	}
+
 	private:
 
 	constexpr static auto single_corner_data_bit_width = 5;
