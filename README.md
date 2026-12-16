@@ -17,9 +17,14 @@ The cube state is a **54-character string**. Each character is one sticker.
 
 ### Layout
 
-- Stickers on each face are read **left to right, top to bottom**.
+- Stickers on each face are read **left to right from the top layer of the face, down row by row**.
 - Faces are stored in this order, 9 characters each:
 - Left and right from a persons perspective looking at the cube infront of them.
+
+Looking at the face (9 char block indexed 0-8):
+0 1 2   ->  TL corner, T edge,  TR corner
+3 4 5   ->  L edge,    Center,  R edge
+6 7 8   ->  BL corner, B edge,  BR corner
 
 | Characters | Face |
 |:----------:|------|
