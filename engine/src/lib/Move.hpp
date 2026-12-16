@@ -52,8 +52,8 @@ constexpr Corner_move_map corner_move_map = []()
 	corner_ids[Face::L] =
 		std::array{Corner::U_bottom_left, Corner::D_bottom_left,
 				   Corner::D_top_left, Corner::U_top_left};
-	corner_ids[Face::B] = std::array{Corner::U_top_right, Corner::U_top_left,
-									 Corner::D_top_left, Corner::D_top_right};
+	corner_ids[Face::B] = std::array{Corner::U_top_left, Corner::D_top_left,
+									 Corner::D_top_right, Corner::U_top_right};
 	corner_ids[Face::U] =
 		std::array{Corner::U_top_left, Corner::U_top_right,
 				   Corner::U_bottom_right, Corner::U_bottom_left};
