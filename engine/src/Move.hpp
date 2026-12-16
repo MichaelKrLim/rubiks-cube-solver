@@ -1,8 +1,8 @@
-#ifndef Move_hpp_INCLUDED
-#define Move_hpp_INCLUDED
+#ifndef Move_h_INCLUDED
+#define Move_h_INCLUDED
 
-#include "Enum_map.h"
-#include "Enums.h"
+#include "Enum_map.hpp"
+#include "Enums.hpp"
 
 #include <algorithm>
 
@@ -27,15 +27,15 @@ constexpr Edge_move_map edge_move_map = []()
 	edge_ids[Face::F] =
 		std::array{Edge::TLF, Edge::ML_FR, Edge::BLF, Edge::ML_FL};
 
-
 	for (Face face : all_faces)
 	{
 		const Move clockwise = clockwise_move(face);
 		const Move anticlockwise = reverse_of(clockwise);
 		const auto &edges = edge_ids[face];
 
-		result[clockwise]=edges;
-		std::reverse_copy(edges.begin(), edges.end(), result[anticlockwise].begin());
+		result[clockwise] = edges;
+		std::reverse_copy(edges.begin(), edges.end(),
+						  result[anticlockwise].begin());
 	}
 
 	return result;
@@ -47,10 +47,11 @@ constexpr Corner_move_map corner_move_map = []()
 	Enum_map<Face, std::array<Corner, 4>, all_faces.size()> corner_ids;
 	// For faces RLBF, corners must be ordered from twist 0
 	corner_ids[Face::R] =
-		std::array{Corner::U_bottom_right, Corner::U_top_right,
-				   Corner::D_top_right, Corner::D_bottom_right};
-	corner_ids[Face::L] = std::array{Corner::U_top_left, Corner::U_bottom_left,
-									 Corner::D_bottom_left, Corner::D_top_left};
+		std::array{Corner::U_top_right, Corner::D_top_right,
+				   Corner::D_bottom_right, Corner::U_bottom_right};
+	corner_ids[Face::L] =
+		std::array{Corner::U_bottom_left, Corner::D_bottom_left,
+				   Corner::D_top_left, Corner::U_top_left};
 	corner_ids[Face::B] = std::array{Corner::U_top_right, Corner::U_top_left,
 									 Corner::D_top_left, Corner::D_top_right};
 	corner_ids[Face::U] =
@@ -60,18 +61,21 @@ constexpr Corner_move_map corner_move_map = []()
 		std::array{Corner::D_bottom_right, Corner::D_bottom_left,
 				   Corner::D_top_left, Corner::D_top_right};
 	corner_ids[Face::F] =
-		std::array{Corner::U_bottom_left, Corner::U_bottom_right,
-				   Corner::D_bottom_right, Corner::D_bottom_left};
+		std::array{Corner::U_bottom_right, Corner::D_bottom_right,
+				   Corner::D_bottom_left, Corner::U_bottom_left};
 
-	for(Face face : all_faces)
+	for (Face face : all_faces)
 	{
 		const Move clockwise = clockwise_move(face);
 		const Move anticlockwise = reverse_of(clockwise);
 		const auto &corners = corner_ids[face];
 
-		result[clockwise]=corners;
-		std::reverse_copy(corners.begin(), corners.end(), result[anticlockwise].begin());
-		std::rotate(result[anticlockwise].begin(), result[anticlockwise].begin()+1, result[anticlockwise].end());
+		result[clockwise] = corners;
+		std::reverse_copy(corners.begin(), corners.end(),
+						  result[anticlockwise].begin());
+		std::rotate(result[anticlockwise].begin(),
+					result[anticlockwise].begin() + 1,
+					result[anticlockwise].end());
 	}
 
 	return result;

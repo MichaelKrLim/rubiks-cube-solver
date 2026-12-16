@@ -1,5 +1,5 @@
-#ifndef Enums_h_INCLUDED
-#define Enums_h_INCLUDED
+#ifndef Enums_hpp_INCLUDED
+#define Enums_hpp_INCLUDED
 
 #include <array>
 #include <cstdint>
@@ -73,10 +73,10 @@ constexpr Move clockwise_move(Face face) noexcept
 constexpr Move reverse_of(Move move) noexcept
 {
 	const auto move_val = std::to_underlying(move);
-	if(move_val%2==0)
-		return static_cast<Move>(move_val+1);
+	if (move_val % 2 == 0)
+		return static_cast<Move>(move_val + 1);
 	else
-		return static_cast<Move>(move_val-1);
+		return static_cast<Move>(move_val - 1);
 }
 
 constexpr bool is_anticlockwise(Move move) noexcept
@@ -90,4 +90,4 @@ constexpr auto all_moves = {Move::R, Move::r, Move::L, Move::l,
 constexpr auto all_faces = {Face::R, Face::L, Face::U,
 							Face::D, Face::F, Face::B};
 
-#endif // Enums_h_INCLUDED
+#endif // Enums_hpp_INCLUDED

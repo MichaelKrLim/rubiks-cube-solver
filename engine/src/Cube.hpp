@@ -1,8 +1,8 @@
 #ifndef Cube_hpp_INCLUDED
 #define Cube_hpp_INCLUDED
 
-#include "Enums.h"
-#include "Move.h"
+#include "Enums.hpp"
+#include "Move.hpp"
 
 #include <cstdint>
 #include <random>
@@ -35,8 +35,8 @@ class Cube
 		std::uint8_t overwritten = get_data_of(edges.front());
 		for (std::size_t i = 0; i < edges.size(); ++i)
 		{
-			const auto destination_index = (i+1) % edges.size();
-			const Edge to   = edges[destination_index];
+			const auto destination_index = (i + 1) % edges.size();
+			const Edge to = edges[destination_index];
 			std::uint8_t temp = get_data_of(to);
 			set_data(to, overwritten);
 			overwritten = temp;
@@ -52,11 +52,11 @@ class Cube
 			edge_data ^= bits_to_toggle;
 		}
 
-		const auto& corners = corner_move_map[move];
+		const auto &corners = corner_move_map[move];
 		overwritten = get_data_of(corners.front());
 		for (std::size_t i = 0; i < corners.size(); ++i)
 		{
-			const auto destination_index = (i+1) % corners.size();
+			const auto destination_index = (i + 1) % corners.size();
 			const Corner to = corners[destination_index];
 			std::uint8_t temp = get_data_of(to);
 			set_data(to, overwritten);
@@ -70,7 +70,7 @@ class Cube
 			{
 				const auto change_in_orientation = i % 2 == 0 ? 1 : 2;
 
-				const auto destination_index = (i+1) % corners.size();
+				const auto destination_index = (i + 1) % corners.size();
 				Corner destination = corners[destination_index];
 				std::uint8_t old_data = get_data_of(destination);
 				std::uint8_t orientation_id = old_data >> 3;

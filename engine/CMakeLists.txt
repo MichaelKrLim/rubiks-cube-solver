@@ -10,10 +10,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(common
-	src/Enum_map.h
-	src/Cube.h
-	src/Enums.h
-	src/Move.h
+	src/Enum_map.hpp
+	src/Cube.hpp
+	src/Enums.hpp
+	src/Move.hpp
 )
 
 file(GLOB test_sources CONFIGURE_DEPENDS tests/*.cpp tests/*.hpp tests/*.cc tests/*.h)
