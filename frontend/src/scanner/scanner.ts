@@ -10,6 +10,11 @@ export interface ScannedCube {
   faces: Record<string, RawFace>;
 }
 
+function getMedianOfArray(data: number[]) {
+  data.sort((a, b) => a - b);
+  return data[Math.floor(data.length / 2)];
+}
+
 export function extractColours({
   canvas,
   ctx,
@@ -46,30 +51,24 @@ export function extractColours({
       const cellData = ctx.getImageData(
         cellStartX + SAMPLING_PADDING_PX,
         cellStartY + SAMPLING_PADDING_PX,
-        cellSize - SAMPLING_PADDING_PX,
-        cellSize - SAMPLING_PADDING_PX,
+        cellSize - 2 * SAMPLING_PADDING_PX,
+        cellSize - 2 * SAMPLING_PADDING_PX,
       ).data;
 
-      let rSum = 0;
-      let gSum = 0;
-      let bSum = 0;
+      let rs = [];
+      let gs = [];
+      let bs = [];
 
       for (let i = 0; i < cellData.length; i += 4) {
-        rSum += cellData[i];
-        gSum += cellData[i + 1];
-        bSum += cellData[i + 2];
+        rs.push(cellData[i]);
+        gs.push(cellData[i + 1]);
+        bs.push(cellData[i + 2]);
       }
 
-      const totalColours = cellData.length / 4;
-
-      const rAvg = Math.round(rSum / totalColours);
-      const gAvg = Math.round(gSum / totalColours);
-      const bAvg = Math.round(bSum / totalColours);
-
       faceColours[i] = {
-        r: rAvg,
-        g: gAvg,
-        b: bAvg,
+        r: getMedianOfArray(rs),
+        g: getMedianOfArray(gs),
+        b: getMedianOfArray(bs),
       };
       i++;
     }
