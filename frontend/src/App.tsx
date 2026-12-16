@@ -1,8 +1,8 @@
 import { Canvas } from "@react-three/fiber";
-import { Environment, OrbitControls } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import { GizmoHelper, GizmoViewport } from "@react-three/drei";
 import RubiksCube from "./RubiksCube";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   type SingleCubeState,
   createSolvedCube,
@@ -20,28 +20,22 @@ function App() {
   const [cubeState, setCubeState] =
     useState<SingleCubeState[]>(createSolvedCube);
 
-  const [activeMove, setActiveMove] = useState<ActiveMove | null>(null);
   const [queue, setQueue] = useState<ActiveMove[]>([]);
 
+  const activeMove = queue[0] ?? null;
+
   function onMoveComplete() {
-    if (activeMove) {
+    const finishedMove = queue[0];
+    if (finishedMove) {
       setCubeState((s) =>
         turn({
           state: s,
-          activeMove,
+          activeMove: finishedMove,
         }),
       );
-      setActiveMove(null);
-    }
-  }
-
-  useEffect(() => {
-    if (activeMove == null && queue.length > 0) {
-      const nextMove = queue[0];
-      setActiveMove(nextMove);
       setQueue((q) => q.slice(1));
     }
-  }, [activeMove, queue]);
+  }
 
   return (
     <div className="relative h-screen w-full">
@@ -82,16 +76,15 @@ function App() {
         <Button
           key="run"
           onClick={() => {
-            setQueue(
-              Array.from(moves).flatMap((notation) => {
-                const move = movesMap.get(notation);
-                if (move == undefined) {
-                  return [];
-                }
+            const runMoves = Array.from(moves).flatMap((notation) => {
+              const move = movesMap.get(notation);
+              if (move == undefined) {
+                return [];
+              }
 
-                return [{ ...move }];
-              }),
-            );
+              return [{ ...move }];
+            });
+            setQueue((q) => [...q, ...runMoves]);
           }}
         >
           run
