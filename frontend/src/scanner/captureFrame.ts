@@ -1,4 +1,5 @@
-import { extractColours, type RawFace } from "./scanner";
+import type { RawFace } from "../types";
+import { extractColours } from "./scanner";
 
 export function captureFrame({
   video,
