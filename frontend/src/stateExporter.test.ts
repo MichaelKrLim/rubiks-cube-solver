@@ -37,4 +37,20 @@ describe("exportState", () => {
       "RRRGGYGGYGGYOOOOOOOOOWBBWBBWBBRRRRRRWWWWWWGGGYYBYYBYYB",
     );
   });
+
+  it("returns the expected strings at each stage when doing R then U", () => {
+    let cube = createSolvedCube();
+
+    cube = doAlgorithm({ state: cube, notation: "R" });
+
+    expect(exportState(cube)).toEqual(
+      "GGYGGYGGYOOOOOOOOOWBBWBBWBBRRRRRRRRRWWGWWGWWGYYBYYBYYB",
+    );
+
+    cube = doAlgorithm({ state: cube, notation: "U" });
+
+    expect(exportState(cube)).toEqual(
+      "RRRGGYGGYGGYOOOOOOOOOWBBWBBWBBRRRRRRWWWWWWGGGYYBYYBYYB",
+    );
+  });
 });
