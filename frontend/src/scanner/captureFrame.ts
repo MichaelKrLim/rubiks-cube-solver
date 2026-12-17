@@ -17,8 +17,7 @@ export function captureFrame({
   if (!ctx) return null;
 
   ctx.save();
-  ctx.scale(-1, 1); // flip back after the video was in the html
-  ctx.drawImage(video, -canvas.width, 0, canvas.width, canvas.height);
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
   ctx.restore();
   console.log("Captured frame:", canvas.width, "x", canvas.height);
   return extractColours({ canvas, ctx });

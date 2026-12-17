@@ -6,8 +6,8 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
   U: [
     {
       r: 102,
-      g: 50,
-      b: 51,
+      g: 48,
+      b: 50,
     },
     {
       r: 101,
@@ -16,18 +16,8 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
     },
     {
       r: 102,
-      g: 48,
-      b: 50,
-    },
-    {
-      r: 141,
-      g: 146,
-      b: 153,
-    },
-    {
-      r: 137,
-      g: 144,
-      b: 153,
+      g: 50,
+      b: 51,
     },
     {
       r: 145,
@@ -35,9 +25,19 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 157,
     },
     {
-      r: 105,
-      g: 45,
-      b: 50,
+      r: 137,
+      g: 144,
+      b: 153,
+    },
+    {
+      r: 141,
+      g: 146,
+      b: 153,
+    },
+    {
+      r: 103,
+      g: 34,
+      b: 37,
     },
     {
       r: 104,
@@ -45,16 +45,16 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 44,
     },
     {
-      r: 103,
-      g: 34,
-      b: 37,
+      r: 105,
+      g: 45,
+      b: 50,
     },
   ],
   F: [
     {
-      r: 62,
-      g: 94,
-      b: 79,
+      r: 51,
+      g: 88,
+      b: 74,
     },
     {
       r: 51,
@@ -62,18 +62,8 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 76,
     },
     {
-      r: 51,
-      g: 88,
-      b: 74,
-    },
-    {
-      r: 49,
-      g: 92,
-      b: 77,
-    },
-    {
-      r: 44,
-      g: 92,
+      r: 62,
+      g: 94,
       b: 79,
     },
     {
@@ -82,9 +72,19 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 72,
     },
     {
-      r: 36,
-      g: 88,
-      b: 71,
+      r: 44,
+      g: 92,
+      b: 79,
+    },
+    {
+      r: 49,
+      g: 92,
+      b: 77,
+    },
+    {
+      r: 28,
+      g: 85,
+      b: 64,
     },
     {
       r: 33,
@@ -92,16 +92,16 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 71,
     },
     {
-      r: 28,
-      g: 85,
-      b: 64,
+      r: 36,
+      g: 88,
+      b: 71,
     },
   ],
   R: [
     {
-      r: 124,
-      g: 128,
-      b: 76,
+      r: 120,
+      g: 125,
+      b: 73,
     },
     {
       r: 97,
@@ -109,19 +109,9 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 56,
     },
     {
-      r: 120,
-      g: 125,
-      b: 73,
-    },
-    {
-      r: 130,
-      g: 136,
-      b: 82,
-    },
-    {
-      r: 99,
-      g: 51,
-      b: 59,
+      r: 124,
+      g: 128,
+      b: 76,
     },
     {
       r: 131,
@@ -129,9 +119,19 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 79,
     },
     {
-      r: 132,
-      g: 139,
-      b: 81,
+      r: 99,
+      g: 51,
+      b: 59,
+    },
+    {
+      r: 130,
+      g: 136,
+      b: 82,
+    },
+    {
+      r: 136,
+      g: 142,
+      b: 76,
     },
     {
       r: 97,
@@ -139,16 +139,16 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 47,
     },
     {
-      r: 136,
-      g: 142,
-      b: 76,
+      r: 132,
+      g: 139,
+      b: 81,
     },
   ],
   B: [
     {
-      r: 66,
-      g: 72,
-      b: 98,
+      r: 60,
+      g: 71,
+      b: 100,
     },
     {
       r: 59,
@@ -156,19 +156,9 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 99,
     },
     {
-      r: 60,
-      g: 71,
-      b: 100,
-    },
-    {
-      r: 58,
-      g: 71,
-      b: 102,
-    },
-    {
-      r: 53,
-      g: 70,
-      b: 104,
+      r: 66,
+      g: 72,
+      b: 98,
     },
     {
       r: 47,
@@ -176,9 +166,19 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 100,
     },
     {
-      r: 46,
-      g: 63,
-      b: 98,
+      r: 53,
+      g: 70,
+      b: 104,
+    },
+    {
+      r: 58,
+      g: 71,
+      b: 102,
+    },
+    {
+      r: 34,
+      g: 55,
+      b: 91,
     },
     {
       r: 39,
@@ -186,16 +186,16 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 96,
     },
     {
-      r: 34,
-      g: 55,
-      b: 91,
+      r: 46,
+      g: 63,
+      b: 98,
     },
   ],
   L: [
     {
-      r: 127,
-      g: 125,
-      b: 126,
+      r: 131,
+      g: 130,
+      b: 130,
     },
     {
       r: 132,
@@ -203,19 +203,9 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 50,
     },
     {
-      r: 131,
-      g: 130,
-      b: 130,
-    },
-    {
-      r: 137,
-      g: 139,
-      b: 141,
-    },
-    {
-      r: 143,
-      g: 73,
-      b: 56,
+      r: 127,
+      g: 125,
+      b: 126,
     },
     {
       r: 144,
@@ -223,9 +213,19 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 146,
     },
     {
-      r: 139,
-      g: 142,
-      b: 143,
+      r: 143,
+      g: 73,
+      b: 56,
+    },
+    {
+      r: 137,
+      g: 139,
+      b: 141,
+    },
+    {
+      r: 149,
+      g: 149,
+      b: 149,
     },
     {
       r: 142,
@@ -233,16 +233,16 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 45,
     },
     {
-      r: 149,
-      g: 149,
-      b: 149,
+      r: 139,
+      g: 142,
+      b: 143,
     },
   ],
   D: [
     {
-      r: 130,
-      g: 69,
-      b: 57,
+      r: 136,
+      g: 71,
+      b: 58,
     },
     {
       r: 136,
@@ -250,19 +250,9 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 59,
     },
     {
-      r: 136,
-      g: 71,
-      b: 58,
-    },
-    {
-      r: 131,
-      g: 131,
-      b: 81,
-    },
-    {
-      r: 138,
-      g: 138,
-      b: 85,
+      r: 130,
+      g: 69,
+      b: 57,
     },
     {
       r: 136,
@@ -270,9 +260,19 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 79,
     },
     {
-      r: 141,
-      g: 71,
-      b: 61,
+      r: 138,
+      g: 138,
+      b: 85,
+    },
+    {
+      r: 131,
+      g: 131,
+      b: 81,
+    },
+    {
+      r: 149,
+      g: 69,
+      b: 51,
     },
     {
       r: 148,
@@ -280,9 +280,9 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
       b: 57,
     },
     {
-      r: 149,
-      g: 69,
-      b: 51,
+      r: 141,
+      g: 71,
+      b: 61,
     },
   ],
 };
@@ -290,9 +290,9 @@ export const rawScanDatafB: Record<CubeFace, RawFace> = {
 export const rawScanData2fB: Record<CubeFace, RawFace> = {
   U: [
     {
-      r: 86,
-      g: 37,
-      b: 38,
+      r: 96,
+      g: 49,
+      b: 55,
     },
     {
       r: 87,
@@ -300,19 +300,9 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 43,
     },
     {
-      r: 96,
-      g: 49,
-      b: 55,
-    },
-    {
-      r: 112,
-      g: 118,
-      b: 129,
-    },
-    {
-      r: 114,
-      g: 122,
-      b: 135,
+      r: 86,
+      g: 37,
+      b: 38,
     },
     {
       r: 118,
@@ -320,9 +310,19 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 139,
     },
     {
-      r: 83,
-      g: 26,
-      b: 30,
+      r: 114,
+      g: 122,
+      b: 135,
+    },
+    {
+      r: 112,
+      g: 118,
+      b: 129,
+    },
+    {
+      r: 84,
+      g: 28,
+      b: 37,
     },
     {
       r: 83,
@@ -330,16 +330,16 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 33,
     },
     {
-      r: 84,
-      g: 28,
-      b: 37,
+      r: 83,
+      g: 26,
+      b: 30,
     },
   ],
   F: [
     {
-      r: 70,
-      g: 90,
-      b: 71,
+      r: 75,
+      g: 96,
+      b: 83,
     },
     {
       r: 67,
@@ -347,19 +347,9 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 77,
     },
     {
-      r: 75,
-      g: 96,
-      b: 83,
-    },
-    {
-      r: 60,
-      g: 87,
-      b: 68,
-    },
-    {
-      r: 57,
-      g: 86,
-      b: 74,
+      r: 70,
+      g: 90,
+      b: 71,
     },
     {
       r: 56,
@@ -367,9 +357,19 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 76,
     },
     {
-      r: 50,
+      r: 57,
+      g: 86,
+      b: 74,
+    },
+    {
+      r: 60,
+      g: 87,
+      b: 68,
+    },
+    {
+      r: 46,
       g: 83,
-      b: 64,
+      b: 68,
     },
     {
       r: 44,
@@ -377,16 +377,16 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 64,
     },
     {
-      r: 46,
+      r: 50,
       g: 83,
-      b: 68,
+      b: 64,
     },
   ],
   R: [
     {
-      r: 118,
-      g: 110,
-      b: 59,
+      r: 120,
+      g: 113,
+      b: 70,
     },
     {
       r: 92,
@@ -394,14 +394,14 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 46,
     },
     {
-      r: 120,
-      g: 113,
-      b: 70,
+      r: 118,
+      g: 110,
+      b: 59,
     },
     {
-      r: 119,
-      g: 112,
-      b: 60,
+      r: 114,
+      g: 110,
+      b: 65,
     },
     {
       r: 89,
@@ -409,14 +409,14 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 46,
     },
     {
-      r: 114,
-      g: 110,
-      b: 65,
+      r: 119,
+      g: 112,
+      b: 60,
     },
     {
-      r: 115,
-      g: 110,
-      b: 51,
+      r: 114,
+      g: 111,
+      b: 59,
     },
     {
       r: 83,
@@ -424,16 +424,16 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 29,
     },
     {
-      r: 114,
-      g: 111,
-      b: 59,
+      r: 115,
+      g: 110,
+      b: 51,
     },
   ],
   B: [
     {
-      r: 65,
-      g: 65,
-      b: 82,
+      r: 73,
+      g: 76,
+      b: 96,
     },
     {
       r: 63,
@@ -441,19 +441,9 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 88,
     },
     {
-      r: 73,
-      g: 76,
-      b: 96,
-    },
-    {
-      r: 54,
-      g: 60,
-      b: 81,
-    },
-    {
-      r: 53,
-      g: 63,
-      b: 88,
+      r: 65,
+      g: 65,
+      b: 82,
     },
     {
       r: 53,
@@ -461,9 +451,19 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 90,
     },
     {
-      r: 41,
-      g: 53,
-      b: 79,
+      r: 53,
+      g: 63,
+      b: 88,
+    },
+    {
+      r: 54,
+      g: 60,
+      b: 81,
+    },
+    {
+      r: 43,
+      g: 57,
+      b: 85,
     },
     {
       r: 36,
@@ -471,22 +471,12 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 80,
     },
     {
-      r: 43,
-      g: 57,
-      b: 85,
+      r: 41,
+      g: 53,
+      b: 79,
     },
   ],
   L: [
-    {
-      r: 123,
-      g: 120,
-      b: 116,
-    },
-    {
-      r: 126,
-      g: 64,
-      b: 47,
-    },
     {
       r: 130,
       g: 128,
@@ -494,13 +484,13 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
     },
     {
       r: 126,
-      g: 125,
-      b: 123,
+      g: 64,
+      b: 47,
     },
     {
-      r: 125,
-      g: 62,
-      b: 47,
+      r: 123,
+      g: 120,
+      b: 116,
     },
     {
       r: 124,
@@ -508,9 +498,19 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 126,
     },
     {
-      r: 123,
-      g: 123,
-      b: 121,
+      r: 125,
+      g: 62,
+      b: 47,
+    },
+    {
+      r: 126,
+      g: 125,
+      b: 123,
+    },
+    {
+      r: 126,
+      g: 128,
+      b: 127,
     },
     {
       r: 125,
@@ -518,16 +518,16 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 36,
     },
     {
-      r: 126,
-      g: 128,
-      b: 127,
+      r: 123,
+      g: 123,
+      b: 121,
     },
   ],
   D: [
     {
-      r: 122,
-      g: 57,
-      b: 43,
+      r: 129,
+      g: 66,
+      b: 58,
     },
     {
       r: 124,
@@ -535,14 +535,14 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 50,
     },
     {
-      r: 129,
-      g: 66,
-      b: 58,
+      r: 122,
+      g: 57,
+      b: 43,
     },
     {
-      r: 118,
+      r: 117,
       g: 110,
-      b: 58,
+      b: 64,
     },
     {
       r: 120,
@@ -550,14 +550,14 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 65,
     },
     {
-      r: 117,
+      r: 118,
       g: 110,
-      b: 64,
+      b: 58,
     },
     {
-      r: 124,
-      g: 52,
-      b: 36,
+      r: 125,
+      g: 55,
+      b: 43,
     },
     {
       r: 126,
@@ -565,21 +565,21 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
       b: 39,
     },
     {
-      r: 125,
-      g: 55,
-      b: 43,
+      r: 124,
+      g: 52,
+      b: 36,
     },
   ],
 };
 
 export const expectedOutputScramble =
-  "GRORWGOWYGBRGGYOBWBYWWRRYOYWBRGBOGROYYBBOWROWRWGGYYBOB";
+  "ORGGWRYWORBGYGGWBOWYBRRWYOYRBWOBGORGBYYWOBWORGWRYYGBOB";
 export const rawScanDataScramble: Record<CubeFace, RawFace> = {
   U: [
     {
-      r: 52,
-      g: 70,
-      b: 51,
+      r: 131,
+      g: 68,
+      b: 60,
     },
     {
       r: 93,
@@ -587,19 +587,9 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 47,
     },
     {
-      r: 131,
-      g: 68,
-      b: 60,
-    },
-    {
-      r: 91,
-      g: 36,
-      b: 36,
-    },
-    {
-      r: 117,
-      g: 117,
-      b: 121,
+      r: 52,
+      g: 70,
+      b: 51,
     },
     {
       r: 36,
@@ -607,9 +597,19 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 55,
     },
     {
-      r: 126,
-      g: 55,
-      b: 40,
+      r: 117,
+      g: 117,
+      b: 121,
+    },
+    {
+      r: 91,
+      g: 36,
+      b: 36,
+    },
+    {
+      r: 116,
+      g: 111,
+      b: 60,
     },
     {
       r: 128,
@@ -617,16 +617,16 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 133,
     },
     {
-      r: 116,
-      g: 111,
-      b: 60,
+      r: 126,
+      g: 55,
+      b: 40,
     },
   ],
   F: [
     {
-      r: 58,
-      g: 80,
-      b: 55,
+      r: 113,
+      g: 57,
+      b: 58,
     },
     {
       r: 52,
@@ -634,19 +634,9 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 80,
     },
     {
-      r: 113,
-      g: 57,
-      b: 58,
-    },
-    {
-      r: 46,
-      g: 76,
-      b: 52,
-    },
-    {
-      r: 44,
-      g: 77,
-      b: 59,
+      r: 58,
+      g: 80,
+      b: 55,
     },
     {
       r: 124,
@@ -654,9 +644,19 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 64,
     },
     {
+      r: 44,
+      g: 77,
+      b: 59,
+    },
+    {
+      r: 46,
+      g: 76,
+      b: 52,
+    },
+    {
       r: 138,
-      g: 60,
-      b: 41,
+      g: 139,
+      b: 142,
     },
     {
       r: 24,
@@ -665,15 +665,15 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
     },
     {
       r: 138,
-      g: 139,
-      b: 142,
+      g: 60,
+      b: 41,
     },
   ],
   R: [
     {
-      r: 45,
-      g: 46,
-      b: 67,
+      r: 127,
+      g: 124,
+      b: 126,
     },
     {
       r: 119,
@@ -681,19 +681,9 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 64,
     },
     {
-      r: 127,
-      g: 124,
-      b: 126,
-    },
-    {
-      r: 126,
-      g: 124,
-      b: 126,
-    },
-    {
-      r: 87,
-      g: 36,
-      b: 42,
+      r: 45,
+      g: 46,
+      b: 67,
     },
     {
       r: 84,
@@ -701,9 +691,19 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 43,
     },
     {
-      r: 117,
-      g: 112,
-      b: 53,
+      r: 87,
+      g: 36,
+      b: 42,
+    },
+    {
+      r: 126,
+      g: 124,
+      b: 126,
+    },
+    {
+      r: 114,
+      g: 109,
+      b: 58,
     },
     {
       r: 126,
@@ -711,16 +711,16 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 44,
     },
     {
-      r: 114,
-      g: 109,
-      b: 58,
+      r: 117,
+      g: 112,
+      b: 53,
     },
   ],
   B: [
     {
-      r: 118,
-      g: 116,
-      b: 116,
+      r: 102,
+      g: 53,
+      b: 56,
     },
     {
       r: 46,
@@ -728,19 +728,9 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 76,
     },
     {
-      r: 102,
-      g: 53,
-      b: 56,
-    },
-    {
-      r: 39,
-      g: 70,
-      b: 50,
-    },
-    {
-      r: 35,
-      g: 44,
-      b: 74,
+      r: 118,
+      g: 116,
+      b: 116,
     },
     {
       r: 127,
@@ -748,8 +738,18 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 51,
     },
     {
-      r: 29,
-      g: 68,
+      r: 35,
+      g: 44,
+      b: 74,
+    },
+    {
+      r: 39,
+      g: 70,
+      b: 50,
+    },
+    {
+      r: 130,
+      g: 58,
       b: 46,
     },
     {
@@ -758,16 +758,16 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 32,
     },
     {
-      r: 130,
-      g: 58,
+      r: 29,
+      g: 68,
       b: 46,
     },
   ],
   L: [
     {
-      r: 115,
-      g: 108,
-      b: 54,
+      r: 53,
+      g: 57,
+      b: 79,
     },
     {
       r: 122,
@@ -775,19 +775,9 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 64,
     },
     {
-      r: 53,
-      g: 57,
-      b: 79,
-    },
-    {
-      r: 32,
-      g: 41,
-      b: 66,
-    },
-    {
-      r: 128,
-      g: 62,
-      b: 51,
+      r: 115,
+      g: 108,
+      b: 54,
     },
     {
       r: 123,
@@ -795,9 +785,19 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 129,
     },
     {
-      r: 86,
-      g: 24,
-      b: 26,
+      r: 128,
+      g: 62,
+      b: 51,
+    },
+    {
+      r: 32,
+      g: 41,
+      b: 66,
+    },
+    {
+      r: 127,
+      g: 130,
+      b: 134,
     },
     {
       r: 128,
@@ -805,16 +805,16 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 40,
     },
     {
-      r: 127,
-      g: 130,
-      b: 134,
+      r: 86,
+      g: 24,
+      b: 26,
     },
   ],
   D: [
     {
-      r: 72,
-      g: 35,
-      b: 45,
+      r: 39,
+      g: 72,
+      b: 71,
     },
     {
       r: 96,
@@ -822,19 +822,9 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 130,
     },
     {
-      r: 39,
-      g: 72,
-      b: 71,
-    },
-    {
-      r: 23,
-      g: 64,
-      b: 57,
-    },
-    {
-      r: 97,
-      g: 107,
-      b: 75,
+      r: 72,
+      g: 35,
+      b: 45,
     },
     {
       r: 92,
@@ -842,8 +832,18 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 71,
     },
     {
-      r: 15,
-      g: 38,
+      r: 97,
+      g: 107,
+      b: 75,
+    },
+    {
+      r: 23,
+      g: 64,
+      b: 57,
+    },
+    {
+      r: 10,
+      g: 35,
       b: 78,
     },
     {
@@ -852,8 +852,8 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 54,
     },
     {
-      r: 10,
-      g: 35,
+      r: 15,
+      g: 38,
       b: 78,
     },
   ],
