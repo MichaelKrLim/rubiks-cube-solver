@@ -152,7 +152,7 @@ export function CubeScanner() {
                       className="w-5 h-5 flex items-center justify-center"
                       style={{ backgroundColor: stickerToRgbCss(sticker) }}
                     >
-                      <p> {scanResult?.[f][j]}</p>
+                      <p>{scanResult?.[f][j]}</p>
                     </div>
                   );
                 })}
