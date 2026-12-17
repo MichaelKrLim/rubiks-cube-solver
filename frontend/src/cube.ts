@@ -1,6 +1,15 @@
 import { Vector3, Quaternion } from "three";
 import { movesMap } from "./moves";
-import { type SingleCubeState, type ActiveMove, axes } from "./types";
+import {
+  type SingleCubeState,
+  type ActiveMove,
+  axes,
+  CUBE_FACES,
+  type CubeFace,
+  faceColourMap,
+  type RawFace,
+  type StickerColour,
+} from "./types";
 
 export function createSolvedCube(): SingleCubeState[] {
   const positions: SingleCubeState[] = [];
@@ -83,4 +92,33 @@ export function doAlgorithm({
   });
 
   return state;
+}
+
+export function isComplete(
+  state: Partial<Record<CubeFace, RawFace>>,
+): state is Record<CubeFace, RawFace> {
+  return CUBE_FACES.every((face) => state[face] !== undefined);
+}
+
+export function getStringStateFromClassified(
+  classified: Record<CubeFace, StickerColour[]>,
+): string {
+  return CUBE_FACES.map((face) => {
+    return classified[face].join("");
+  }).join("");
+}
+
+export function classifiedToCubeState(
+  classifiedState: Record<CubeFace, CubeFace[]>,
+) {
+  return Object.fromEntries(
+    CUBE_FACES.map((face) => {
+      return [
+        face,
+        classifiedState[face].map((centreFace) => {
+          return faceColourMap[centreFace];
+        }),
+      ];
+    }),
+  ) as Record<CubeFace, StickerColour[]>;
 }

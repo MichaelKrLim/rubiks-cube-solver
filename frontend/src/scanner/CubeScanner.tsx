@@ -4,12 +4,6 @@ import { GridOverlay } from "./GridOverlay";
 import { useCamera } from "./useCamera";
 import { captureFrame } from "./captureFrame";
 
-import {
-  classifiedToCubeState,
-  classifyCube,
-  getStringStateFromClassified,
-  isComplete,
-} from "./colour";
 import { rawScanDatafB } from "./fake";
 import {
   CUBE_FACES,
@@ -18,6 +12,12 @@ import {
   type RGB,
   type StickerColour,
 } from "../types";
+import { classifyCube } from "./classify";
+import {
+  isComplete,
+  classifiedToCubeState,
+  getStringStateFromClassified,
+} from "../cube";
 
 function stickerToRgbCss(sticker: RGB) {
   return `rgba(${sticker.r}, ${sticker.g}, ${sticker.b}, 1)`;

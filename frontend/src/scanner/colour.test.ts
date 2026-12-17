@@ -1,10 +1,7 @@
 import { describe, expect, test } from "vitest";
-import {
-  classifiedToCubeState,
-  classifyCube,
-  getStringStateFromClassified,
-} from "./colour";
 import { expectedOutputfB, rawScanData2fB, rawScanDatafB } from "./fake";
+import { classifyCube } from "./classify";
+import { classifiedToCubeState, getStringStateFromClassified } from "../cube";
 
 describe("classifyCube", () => {
   test.for([rawScanDatafB, rawScanData2fB])(
