@@ -74,6 +74,8 @@ export function turn({
   });
 }
 
+// an algorithm is a list of moves to carry out, passed in as 'notation'
+// this function carries out each move instantly (no animation), used mainly for tests
 export function doAlgorithm({
   state,
   notation,

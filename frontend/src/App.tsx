@@ -14,6 +14,7 @@ import { movesMap } from "./moves";
 import { exportState } from "./stateExporter";
 import { NeutralToneMapping } from "three";
 
+// NOTE: remove once connected to the API
 const moves = "RUrurFRRuruRUrf";
 
 function App() {
