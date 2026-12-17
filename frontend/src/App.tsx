@@ -111,14 +111,6 @@ function App() {
         </Button>
 
         <Button
-          key="export"
-          onClick={() => {
-            exportState(cubeState);
-          }}
-        >
-          export
-        </Button>
-        <Button
           key="scanner"
           onClick={() => {
             setIsScannerOpen(!isScannerOpen);
