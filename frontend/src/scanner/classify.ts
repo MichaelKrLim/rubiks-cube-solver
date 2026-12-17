@@ -1,15 +1,15 @@
-import type { Candidate, CubeFace, Palette, RawFace } from "../types";
+import { mapFaces } from "../cube";
+import {
+  CUBE_FACES,
+  type Candidate,
+  type CubeFace,
+  type Palette,
+  type RawFace,
+} from "../types";
 import { rgbToLab, deltaE } from "./colour";
 
 export function buildPalette(scannedState: Record<CubeFace, RawFace>): Palette {
-  const palette = Object.fromEntries(
-    Object.entries(scannedState).map(([face, rawface]) => {
-      // index 4 is the centre
-      return [face, rgbToLab(rawface[4])];
-    }),
-  ) as Palette;
-
-  return palette;
+  return mapFaces((face) => rgbToLab(scannedState[face][4]));
 }
 
 export function classifyCube(
@@ -20,23 +20,9 @@ export function classifyCube(
   const createEmptyFace = (): (CubeFace | undefined)[] =>
     Array.from({ length: 9 }, () => undefined);
 
-  const result: Record<CubeFace, (CubeFace | undefined)[]> = {
-    U: createEmptyFace(),
-    F: createEmptyFace(),
-    R: createEmptyFace(),
-    B: createEmptyFace(),
-    L: createEmptyFace(),
-    D: createEmptyFace(),
-  };
+  const result = mapFaces(() => createEmptyFace());
 
-  const capacity: Record<CubeFace, number> = {
-    U: 9,
-    F: 9,
-    R: 9,
-    B: 9,
-    L: 9,
-    D: 9,
-  };
+  const capacity = mapFaces(() => 9);
 
   Object.keys(scannedState).forEach((face) => {
     const f = face as CubeFace;
@@ -47,24 +33,22 @@ export function classifyCube(
 
   const candidates: Candidate[] = [];
 
-  Object.entries(scannedState).forEach(([face, rawFace]) => {
-    for (const [i, rgb] of rawFace.entries()) {
+  for (const face of CUBE_FACES) {
+    for (const [i, rgb] of scannedState[face].entries()) {
       if (i == 4) {
         continue;
       }
       const stickerLab = rgbToLab(rgb);
-      Object.entries(palette).forEach(([centreFace, centreLab]) => {
-        const f = face as CubeFace;
-        const cf = centreFace as CubeFace;
+      for (const target of CUBE_FACES) {
         candidates.push({
-          face: f,
+          face: face,
           index: i,
-          centreFace: cf,
-          distance: deltaE(stickerLab, centreLab),
+          centreFace: target,
+          distance: deltaE(stickerLab, palette[target]),
         });
-      });
+      }
     }
-  });
+  }
 
   const sortedCandidates = candidates.toSorted(
     (a, b) => a.distance - b.distance,
@@ -81,17 +65,13 @@ export function classifyCube(
     }
   });
 
-  const finalResult: Record<CubeFace, CubeFace[]> = Object.fromEntries(
-    Object.entries(result).map(([face, faceList]) => {
-      const newList = faceList.map((sticker) => {
-        if (sticker === undefined) {
-          throw new Error("not all places were filled");
-        }
-        return sticker;
-      });
-      return [face, newList];
-    }),
-  ) as Record<CubeFace, CubeFace[]>;
-
-  return finalResult;
+  return mapFaces((face) => {
+    const newList = result[face].map((sticker) => {
+      if (sticker === undefined) {
+        throw new Error("not all places were filled");
+      }
+      return sticker;
+    });
+    return newList;
+  });
 }

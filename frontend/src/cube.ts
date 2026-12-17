@@ -9,6 +9,7 @@ import {
   faceColourMap,
   type RawFace,
   type StickerColour,
+  type FaceMap,
 } from "./types";
 
 export function createSolvedCube(): SingleCubeState[] {
@@ -103,22 +104,23 @@ export function isComplete(
 export function getStringStateFromClassified(
   classified: Record<CubeFace, StickerColour[]>,
 ): string {
-  return CUBE_FACES.map((face) => {
-    return classified[face].join("");
-  }).join("");
+  return CUBE_FACES.map((face) => classified[face].join("")).join("");
 }
 
 export function classifiedToCubeState(
   classifiedState: Record<CubeFace, CubeFace[]>,
 ) {
+  return mapFaces((face) =>
+    classifiedState[face].map((centreFace) => {
+      return faceColourMap[centreFace];
+    }),
+  );
+}
+
+export function mapFaces<T>(fn: (face: CubeFace) => T): FaceMap<T> {
   return Object.fromEntries(
     CUBE_FACES.map((face) => {
-      return [
-        face,
-        classifiedState[face].map((centreFace) => {
-          return faceColourMap[centreFace];
-        }),
-      ];
+      return [face, fn(face)];
     }),
-  ) as Record<CubeFace, StickerColour[]>;
+  ) as FaceMap<T>;
 }

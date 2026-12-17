@@ -1,14 +1,5 @@
 import type { RGB } from "three";
-import {
-  type Lab,
-  type CubeFace,
-  type RawFace,
-  type Candidate,
-  CUBE_FACES,
-  type StickerColour,
-  faceColourMap,
-  type Palette,
-} from "../types";
+import { type Lab } from "../types";
 
 // euclidean distance in CIELAB space
 export function deltaE(lab1: Lab, lab2: Lab): number {

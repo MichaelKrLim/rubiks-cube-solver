@@ -31,7 +31,7 @@ export function CubeScanner() {
   >({});
   const [facesToScan, setFacesToScan] = useState<CubeFace[]>([...CUBE_FACES]);
   const [errors, setErrors] = useState<string[]>([]);
-  const [classifiedCubeState, setClassifiedCubeState] = useState<Record<
+  const [scanResult, setScanResult] = useState<Record<
     CubeFace,
     StickerColour[]
   > | null>(null);
@@ -66,7 +66,7 @@ export function CubeScanner() {
 
   function doClassify() {
     setErrors([]);
-    setClassifiedCubeState(null);
+    setScanResult(null);
     if (!isComplete(scannedState)) {
       setErrors(["Scan all six faces before classifying"]);
       return;
@@ -74,9 +74,9 @@ export function CubeScanner() {
 
     const classifiedState = classifyCube(scannedState);
 
-    const cubeState = classifiedToCubeState(classifiedState);
+    const scanResult = classifiedToCubeState(classifiedState);
 
-    setClassifiedCubeState(cubeState);
+    setScanResult(scanResult);
   }
 
   return (
@@ -152,7 +152,7 @@ export function CubeScanner() {
                       className="w-5 h-5 flex items-center justify-center"
                       style={{ backgroundColor: stickerToRgbCss(sticker) }}
                     >
-                      <p> {classifiedCubeState?.[f][j]}</p>
+                      <p> {scanResult?.[f][j]}</p>
                     </div>
                   );
                 })}
@@ -161,9 +161,9 @@ export function CubeScanner() {
           );
         })}
       </div>
-      {classifiedCubeState && (
+      {scanResult && (
         <p className="text-foreground">
-          {getStringStateFromClassified(classifiedCubeState)}
+          {getStringStateFromClassified(scanResult)}
         </p>
       )}
     </div>

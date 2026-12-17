@@ -60,3 +60,5 @@ export interface Candidate {
   centreFace: CubeFace;
   distance: number;
 }
+
+export type FaceMap<T> = Record<CubeFace, T>;

@@ -15,17 +15,19 @@ import type { ActiveMove, SingleCubeState } from "./types";
 const moves = "RUrurFRRuruRUrf";
 
 function App() {
-  const [cubeState, setCubeState] =
+  const [scanResult, setScanResult] =
     useState<SingleCubeState[]>(createSolvedCube);
 
   const [queue, setQueue] = useState<ActiveMove[]>([]);
+
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
 
   const activeMove = queue[0] ?? null;
 
   function onMoveComplete() {
     const finishedMove = queue[0];
     if (finishedMove) {
-      setCubeState((s) =>
+      setScanResult((s) =>
         turn({
           state: s,
           activeMove: finishedMove,
@@ -49,7 +51,7 @@ function App() {
         <directionalLight position={[0, -2, 0]} intensity={3} />
         <directionalLight position={[0, 0, -2]} intensity={3} />
         <RubiksCube
-          state={cubeState}
+          state={scanResult}
           activeMove={activeMove}
           onMoveComplete={onMoveComplete}
         />
@@ -91,15 +93,25 @@ function App() {
         <Button
           key="export"
           onClick={() => {
-            exportState(cubeState);
+            exportState(scanResult);
           }}
         >
           export
         </Button>
+        <Button
+          key="scanner"
+          onClick={() => {
+            setIsScannerOpen(!isScannerOpen);
+          }}
+        >
+          {isScannerOpen ? "close" : "open"} scanner
+        </Button>
       </div>
-      <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 ">
-        <CubeScanner></CubeScanner>
-      </div>
+      {isScannerOpen && (
+        <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 ">
+          <CubeScanner></CubeScanner>
+        </div>
+      )}
     </div>
   );
 }
