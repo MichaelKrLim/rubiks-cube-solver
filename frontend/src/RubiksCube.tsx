@@ -1,7 +1,7 @@
 import { useMemo, useRef } from "react";
-import { axes, type ActiveMove, type SingleCubeState } from "./cube";
 import { BoxGeometry, Group, MeshStandardMaterial } from "three";
 import { useFrame } from "@react-three/fiber";
+import { type SingleCubeState, type ActiveMove, axes } from "./types";
 
 const MOVE_DURATION = 0.3;
 
