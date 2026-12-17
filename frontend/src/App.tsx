@@ -15,6 +15,7 @@ import { exportState } from "./stateExporter";
 import { NeutralToneMapping } from "three";
 import { CubeScanner } from "./scanner/CubeScanner";
 
+// NOTE: remove once connected to the API
 const moves = "RUrurFRRuruRUrf";
 
 function App() {
