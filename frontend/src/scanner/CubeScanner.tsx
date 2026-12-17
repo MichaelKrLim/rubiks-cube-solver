@@ -1,12 +1,23 @@
 import { useRef, useState } from "react";
 import { Button } from "../../components/ui/button";
-import { type RawFace } from "./scanner";
 import { GridOverlay } from "./GridOverlay";
 import { useCamera } from "./useCamera";
 import { captureFrame } from "./captureFrame";
-import type { CubeFace, StickerColour } from "../cube";
-import { buildPalette, classifySticker, type RGB } from "./colour";
+
+import {
+  classifiedToCubeState,
+  classifyCube,
+  getStringStateFromClassified,
+  isComplete,
+} from "./colour";
 import { rawScanDatafB } from "./fake";
+import {
+  CUBE_FACES,
+  type CubeFace,
+  type RawFace,
+  type RGB,
+  type StickerColour,
+} from "../types";
 
 function stickerToRgbCss(sticker: RGB) {
   return `rgba(${sticker.r}, ${sticker.g}, ${sticker.b}, 1)`;
@@ -18,16 +29,12 @@ export function CubeScanner() {
   const [scannedState, setScannedState] = useState<
     Partial<Record<CubeFace, RawFace>>
   >({});
-  const [facesToScan, setFacesToScan] = useState<CubeFace[]>([
-    "U",
-    "F",
-    "R",
-    "B",
-    "L",
-    "D",
-  ]);
+  const [facesToScan, setFacesToScan] = useState<CubeFace[]>([...CUBE_FACES]);
   const [errors, setErrors] = useState<string[]>([]);
-  const [classifiedColours, setClassifiedColours] = useState<string>("");
+  const [classifiedCubeState, setClassifiedCubeState] = useState<Record<
+    CubeFace,
+    StickerColour[]
+  > | null>(null);
 
   const currentSide = facesToScan[0];
 
@@ -59,45 +66,17 @@ export function CubeScanner() {
 
   function doClassify() {
     setErrors([]);
-    setClassifiedColours("");
-    const palette = buildPalette(scannedState);
+    setClassifiedCubeState(null);
+    if (!isComplete(scannedState)) {
+      setErrors(["Scan all six faces before classifying"]);
+      return;
+    }
 
-    const cubeState = Object.entries(scannedState).map(([face, rawFace]) => {
-      const faceColours = rawFace.map((sticker) => {
-        const classified = classifySticker(sticker, palette);
-        return classified.colour;
-      });
+    const classifiedState = classifyCube(scannedState);
 
-      return faceColours;
-    });
-    const colourCount: Partial<Record<StickerColour, number>> = {};
+    const cubeState = classifiedToCubeState(classifiedState);
 
-    cubeState.forEach((face) => {
-      face.forEach((sticker) => {
-        if (!colourCount[sticker]) {
-          colourCount[sticker] = 1;
-        } else {
-          colourCount[sticker] += 1;
-        }
-      });
-    });
-
-    Object.entries(colourCount).map(([colour, count]) => {
-      if (count != 9) {
-        const message = `count of colour ${colour} is ${count}: expected 9`;
-        setErrors((e) => [...e, message]);
-      }
-    });
-
-    const stateString = cubeState
-      .map((face) => {
-        return face.join("");
-      })
-      .join("");
-
-    console.log(colourCount);
-    console.log(stateString);
-    setClassifiedColours(stateString);
+    setClassifiedCubeState(cubeState);
   }
 
   return (
@@ -146,7 +125,7 @@ export function CubeScanner() {
           >
             Load Test Scan
           </Button>
-          <Button onClick={doClassify} disabled={facesToScan.length != 0}>
+          <Button onClick={doClassify} disabled={facesToScan.length > 0}>
             Classify
           </Button>
         </div>
@@ -166,13 +145,14 @@ export function CubeScanner() {
               <p className="text-foreground">{face}</p>
               <div className="grid grid-rows-3 grid-cols-3">
                 {rawFace.map((sticker, j) => {
+                  const f = face as CubeFace;
                   return (
                     <div
                       key={`${i}-${j}`}
                       className="w-5 h-5 flex items-center justify-center"
                       style={{ backgroundColor: stickerToRgbCss(sticker) }}
                     >
-                      <p> {classifiedColours[i * 9 + j]}</p>
+                      <p> {classifiedCubeState?.[f][j]}</p>
                     </div>
                   );
                 })}
@@ -181,8 +161,10 @@ export function CubeScanner() {
           );
         })}
       </div>
-      {classifiedColours && (
-        <p className="text-foreground">{classifiedColours}</p>
+      {classifiedCubeState && (
+        <p className="text-foreground">
+          {getStringStateFromClassified(classifiedCubeState)}
+        </p>
       )}
     </div>
   );

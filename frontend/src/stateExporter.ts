@@ -1,5 +1,5 @@
 import { Vector3 } from "three";
-import type { SingleCubeState } from "./cube";
+import type { SingleCubeState } from "./types";
 
 // front / left / right / back: read as if you turned the cube to look at that face.
 // top: looking down at it, the edge next to back is the top row.

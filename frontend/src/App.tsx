@@ -3,17 +3,13 @@ import { OrbitControls } from "@react-three/drei";
 import { GizmoHelper, GizmoViewport } from "@react-three/drei";
 import RubiksCube from "./RubiksCube";
 import { useState } from "react";
-import {
-  type SingleCubeState,
-  createSolvedCube,
-  type ActiveMove,
-  turn,
-} from "./cube";
+import { createSolvedCube, turn } from "./cube";
 import { Button } from "../components/ui/button";
 import { movesMap } from "./moves";
 import { exportState } from "./stateExporter";
 import { NeutralToneMapping } from "three";
 import { CubeScanner } from "./scanner/CubeScanner";
+import type { ActiveMove, SingleCubeState } from "./types";
 
 // NOTE: remove once connected to the API
 const moves = "RUrurFRRuruRUrf";

@@ -1,14 +1,6 @@
-import { type RGB } from "./colour";
+import type { RawFace } from "../types";
 
 const SAMPLING_PADDING_PX = 30;
-
-// each face has 9 colours, index 4 is always the centre
-export type RawFace = [RGB, RGB, RGB, RGB, RGB, RGB, RGB, RGB, RGB];
-
-export interface ScannedCube {
-  // keyed by face notation: R, L, F, etc
-  faces: Record<string, RawFace>;
-}
 
 function getMedianOfArray(data: number[]) {
   data.sort((a, b) => a - b);
@@ -55,9 +47,9 @@ export function extractColours({
         cellSize - 2 * SAMPLING_PADDING_PX,
       ).data;
 
-      let rs = [];
-      let gs = [];
-      let bs = [];
+      const rs: number[] = [];
+      const gs: number[] = [];
+      const bs: number[] = [];
 
       for (let i = 0; i < cellData.length; i += 4) {
         rs.push(cellData[i]);

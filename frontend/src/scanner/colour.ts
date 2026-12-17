@@ -1,20 +1,14 @@
-import { faceColourMap, type CubeFace, type Sticker } from "../cube";
-import type { RawFace } from "./scanner";
-
-export interface RGB {
-  r: number;
-  g: number;
-  b: number;
-}
-
-export interface Lab {
-  l: number;
-  a: number;
-  b: number;
-}
-
-// map the face to the Lab colour of its centre
-type Palette = Record<CubeFace, Lab>;
+import type { RGB } from "three";
+import {
+  type Lab,
+  type CubeFace,
+  type RawFace,
+  type Candidate,
+  CUBE_FACES,
+  type StickerColour,
+  faceColourMap,
+  type Palette,
+} from "../types";
 
 // euclidean distance in CIELAB space
 export function deltaE(lab1: Lab, lab2: Lab): number {
@@ -59,26 +53,115 @@ export function buildPalette(scannedState: Record<CubeFace, RawFace>): Palette {
   return palette;
 }
 
-export function classifySticker(rgb: RGB, palette: Palette): Sticker {
-  const labSticker = rgbToLab(rgb);
+export function classifyCube(
+  scannedState: Record<CubeFace, RawFace>,
+): Record<CubeFace, CubeFace[]> {
+  const palette = buildPalette(scannedState);
 
-  const paletteRanking = Object.fromEntries(
-    Object.entries(palette).map(([face, lab]) => {
-      return [face, deltaE(labSticker, lab)];
-    }),
-  );
+  const createEmptyFace = (): (CubeFace | undefined)[] =>
+    Array.from({ length: 9 }, () => undefined);
 
-  const sorted = Object.entries(paletteRanking).sort(
-    ([, deltaE_a], [, deltaE_b]) => deltaE_a - deltaE_b,
-  );
-  const winningFace = sorted[0][0] as CubeFace;
-
-  if (!winningFace) {
-    throw new Error("couldn't classify sticker");
-  }
-
-  return {
-    face: winningFace,
-    colour: faceColourMap[winningFace],
+  const result: Record<CubeFace, (CubeFace | undefined)[]> = {
+    U: createEmptyFace(),
+    F: createEmptyFace(),
+    R: createEmptyFace(),
+    B: createEmptyFace(),
+    L: createEmptyFace(),
+    D: createEmptyFace(),
   };
+
+  const capacity: Record<CubeFace, number> = {
+    U: 9,
+    F: 9,
+    R: 9,
+    B: 9,
+    L: 9,
+    D: 9,
+  };
+
+  Object.keys(scannedState).forEach((face) => {
+    const f = face as CubeFace;
+    // set the centre as we know what colour that is
+    result[f][4] = f;
+    capacity[f]--;
+  });
+
+  const candidates: Candidate[] = [];
+
+  Object.entries(scannedState).forEach(([face, rawFace]) => {
+    for (const [i, rgb] of rawFace.entries()) {
+      if (i == 4) {
+        continue;
+      }
+      const stickerLab = rgbToLab(rgb);
+      Object.entries(palette).forEach(([centreFace, centreLab]) => {
+        const f = face as CubeFace;
+        const cf = centreFace as CubeFace;
+        candidates.push({
+          face: f,
+          index: i,
+          centreFace: cf,
+          distance: deltaE(stickerLab, centreLab),
+        });
+      });
+    }
+  });
+
+  const sortedCandidates = candidates.toSorted(
+    (a, b) => a.distance - b.distance,
+  );
+
+  sortedCandidates.forEach((candidate) => {
+    // check if not already assigned
+    if (result[candidate.face][candidate.index] === undefined) {
+      // check if there is capacity for this colour
+      if (capacity[candidate.centreFace] > 0) {
+        result[candidate.face][candidate.index] = candidate.centreFace;
+        capacity[candidate.centreFace]--;
+      }
+    }
+  });
+
+  const finalResult: Record<CubeFace, CubeFace[]> = Object.fromEntries(
+    Object.entries(result).map(([face, faceList]) => {
+      const newList = faceList.map((sticker) => {
+        if (sticker === undefined) {
+          throw new Error("not all places were filled");
+        }
+        return sticker;
+      });
+      return [face, newList];
+    }),
+  ) as Record<CubeFace, CubeFace[]>;
+
+  return finalResult;
+}
+
+export function isComplete(
+  state: Partial<Record<CubeFace, RawFace>>,
+): state is Record<CubeFace, RawFace> {
+  return CUBE_FACES.every((face) => state[face] !== undefined);
+}
+
+export function getStringStateFromClassified(
+  classified: Record<CubeFace, StickerColour[]>,
+): string {
+  return CUBE_FACES.map((face) => {
+    return classified[face].join("");
+  }).join("");
+}
+
+export function classifiedToCubeState(
+  classifiedState: Record<CubeFace, CubeFace[]>,
+) {
+  return Object.fromEntries(
+    CUBE_FACES.map((face) => {
+      return [
+        face,
+        classifiedState[face].map((centreFace) => {
+          return faceColourMap[centreFace];
+        }),
+      ];
+    }),
+  ) as Record<CubeFace, StickerColour[]>;
 }
