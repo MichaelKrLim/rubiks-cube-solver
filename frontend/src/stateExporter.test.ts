@@ -1,6 +1,12 @@
-import { describe, it, expect } from "vitest";
-import { createSolvedCube, doAlgorithm } from "./cube";
-import { exportState, SOLVED } from "./stateExporter";
+import { describe, it, expect, test } from "vitest";
+import { createSolvedCube, doAlgorithm, mapFaces } from "./cube";
+import { exportState, importScannedState, SOLVED } from "./stateExporter";
+import {
+  CUBE_FACES,
+  type CubeFace,
+  type ScanResult,
+  type StickerColour,
+} from "./types";
 
 describe("exportState", () => {
   it("returns the solved string when solved", () => {
@@ -53,4 +59,56 @@ describe("exportState", () => {
       "RRRGGYGGYGGYOOOOOOOOOWBBWBBWBBRRRRRRWWWWWWGGGYYBYYBYYB",
     );
   });
+});
+
+function stateStringToScanResult({
+  state,
+  exportOrder = ["F", "L", "B", "R", "U", "D"],
+}: {
+  state: string;
+  exportOrder?: CubeFace[];
+}): ScanResult {
+  return mapFaces((face) => {
+    const start = exportOrder.indexOf(face) * 9;
+    const faceList: StickerColour[] = [];
+    Array.from(state.slice(start, start + 9)).forEach((sticker) => {
+      const colour = sticker as StickerColour;
+      faceList.push(colour);
+    });
+
+    return faceList;
+  }) as ScanResult;
+}
+
+describe("importScannedState", () => {
+  it("imports a solved cube string", () => {
+    const state = stateStringToScanResult({ state: SOLVED });
+    const cube = importScannedState(state);
+    expect(exportState(cube)).toEqual(SOLVED);
+  });
+
+  test.for(["RUF", "RURU", "FB", "RUrurFRRuruRUrf"])(
+    "imports %s as expected",
+    (notation) => {
+      const original = doAlgorithm({
+        state: createSolvedCube(),
+        notation: notation,
+      });
+
+      const exported = exportState(original);
+
+      const state = stateStringToScanResult({ state: exported });
+      const cube = importScannedState(state);
+
+      original.forEach((originalPiece) => {
+        const match = cube.find(
+          (piece) =>
+            piece.position.join(",") === originalPiece.position.join(","),
+        );
+        expect(match?.homePosition).toEqual(originalPiece.homePosition);
+      });
+
+      expect(exportState(cube)).toEqual(exported);
+    },
+  );
 });
