@@ -62,3 +62,5 @@ export interface Candidate {
 }
 
 export type FaceMap<T> = Record<CubeFace, T>;
+
+export type ScanResult = Record<CubeFace, StickerColour[]>;

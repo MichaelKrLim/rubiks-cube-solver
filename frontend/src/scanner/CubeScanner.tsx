@@ -10,6 +10,7 @@ import {
   type CubeFace,
   type RawFace,
   type RGB,
+  type ScanResult,
   type StickerColour,
 } from "../types";
 import { classifyCube } from "./classify";
@@ -18,10 +19,7 @@ import {
   classifiedToCubeState,
   getStringStateFromClassified,
 } from "../cube";
-
-function stickerToRgbCss(sticker: RGB) {
-  return `rgba(${sticker.r}, ${sticker.g}, ${sticker.b}, 1)`;
-}
+import { FacePreview } from "./FacePreview";
 
 export function CubeScanner() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -31,10 +29,7 @@ export function CubeScanner() {
   >({});
   const [facesToScan, setFacesToScan] = useState<CubeFace[]>([...CUBE_FACES]);
   const [errors, setErrors] = useState<string[]>([]);
-  const [scanResult, setScanResult] = useState<Record<
-    CubeFace,
-    StickerColour[]
-  > | null>(null);
+  const [scanResult, setScanResult] = useState<ScanResult | null>(null);
 
   const currentSide = facesToScan[0];
 
@@ -55,6 +50,7 @@ export function CubeScanner() {
       ...s,
       [currentSide]: frameRGB,
     }));
+    setScanResult(null);
 
     setFacesToScan((f) => f.slice(1));
 
@@ -139,25 +135,17 @@ export function CubeScanner() {
         ))}
 
       <div className="flex flex-row flex-wrap gap-2">
-        {Object.entries(scannedState).map(([face, rawFace], i) => {
+        {CUBE_FACES.map((face) => {
+          const stickers = scannedState[face];
+          if (!stickers) {
+            return null;
+          }
           return (
-            <div key={face} className="flex flex-col items-center gap-2">
-              <p className="text-foreground">{face}</p>
-              <div className="grid grid-rows-3 grid-cols-3">
-                {rawFace.map((sticker, j) => {
-                  const f = face as CubeFace;
-                  return (
-                    <div
-                      key={`${i}-${j}`}
-                      className="w-5 h-5 flex items-center justify-center"
-                      style={{ backgroundColor: stickerToRgbCss(sticker) }}
-                    >
-                      <p>{scanResult?.[f][j]}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            <FacePreview
+              face={face}
+              stickers={stickers}
+              scanResult={scanResult}
+            />
           );
         })}
       </div>

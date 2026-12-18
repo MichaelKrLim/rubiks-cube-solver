@@ -10,6 +10,7 @@ import {
   type RawFace,
   type StickerColour,
   type FaceMap,
+  type ScanResult,
 } from "./types";
 
 export function createSolvedCube(): SingleCubeState[] {
@@ -101,9 +102,7 @@ export function isComplete(
   return CUBE_FACES.every((face) => state[face] !== undefined);
 }
 
-export function getStringStateFromClassified(
-  classified: Record<CubeFace, StickerColour[]>,
-): string {
+export function getStringStateFromClassified(classified: ScanResult): string {
   return CUBE_FACES.map((face) => classified[face].join("")).join("");
 }
 

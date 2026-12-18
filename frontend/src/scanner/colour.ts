@@ -32,3 +32,7 @@ export function rgbToLab({ r, g, b }: RGB): Lab {
     b: 200 * (f(y) - f(z)),
   };
 }
+
+export function stickerToRgbCss(sticker: RGB) {
+  return `rgba(${sticker.r}, ${sticker.g}, ${sticker.b})`;
+}
