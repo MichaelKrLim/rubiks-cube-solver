@@ -26,9 +26,9 @@ enum class Edge : std::uint16_t
 	size
 };
 
-constexpr std::array all_edges = {
-	Edge::TLB,	 Edge::TLR,	  Edge::TLF, Edge::TLL, Edge::ML_BL, Edge::ML_BR,
-	Edge::ML_FR, Edge::ML_FL, Edge::BLB, Edge::BLR, Edge::BLF,	 Edge::BLL};
+constexpr std::array all_edges = {Edge::TLB,   Edge::TLR,	Edge::TLF,	 Edge::TLL,
+								  Edge::ML_BL, Edge::ML_BR, Edge::ML_FR, Edge::ML_FL,
+								  Edge::BLB,   Edge::BLR,	Edge::BLF,	 Edge::BLL};
 
 enum class Corner : std::uint8_t
 {
@@ -46,9 +46,8 @@ enum class Corner : std::uint8_t
 };
 
 constexpr std::array all_corners = {
-	Corner::U_bottom_left, Corner::U_bottom_right, Corner::U_top_left,
-	Corner::U_top_right,   Corner::D_bottom_left,  Corner::D_bottom_right,
-	Corner::D_top_left,	   Corner::D_top_right,
+	Corner::U_bottom_left, Corner::U_bottom_right, Corner::U_top_left, Corner::U_top_right,
+	Corner::D_bottom_left, Corner::D_bottom_right, Corner::D_top_left, Corner::D_top_right,
 };
 
 enum class Move : std::uint16_t
@@ -93,15 +92,10 @@ constexpr Move reverse_of(Move move) noexcept
 		return static_cast<Move>(move_val - 1);
 }
 
-constexpr bool is_anticlockwise(Move move) noexcept
-{
-	return std::to_underlying(move) % 2 != 0;
-}
+constexpr bool is_anticlockwise(Move move) noexcept { return std::to_underlying(move) % 2 != 0; }
 
-constexpr std::array all_moves = {Move::R, Move::r, Move::L, Move::l,
-								  Move::U, Move::u, Move::D, Move::d,
-								  Move::F, Move::f, Move::B, Move::b};
-constexpr std::array all_faces = {Face::R, Face::L, Face::U,
-								  Face::D, Face::F, Face::B};
+constexpr std::array all_moves = {Move::R, Move::r, Move::L, Move::l, Move::U, Move::u,
+								  Move::D, Move::d, Move::F, Move::f, Move::B, Move::b};
+constexpr std::array all_faces = {Face::R, Face::L, Face::U, Face::D, Face::F, Face::B};
 
 #endif // Enums_hpp_INCLUDED
