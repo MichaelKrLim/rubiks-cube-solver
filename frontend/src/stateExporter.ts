@@ -7,7 +7,6 @@ import {
   type SingleCubeState,
   type StickerColour,
 } from "./types";
-import { rotate } from "three/src/nodes/utils/RotateNode.js";
 
 // front / left / right / back: read as if you turned the cube to look at that face.
 // top: looking down at it, the edge next to back is the top row.
@@ -191,5 +190,5 @@ export function importScannedState(state: ScanResult): SingleCubeState[] {
       homePosition: homePosition.toArray(),
       rotation: getRotation(scannedPiece.stickers),
     };
-  }) as SingleCubeState[];
+  });
 }

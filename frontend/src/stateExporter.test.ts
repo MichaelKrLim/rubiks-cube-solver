@@ -1,12 +1,7 @@
 import { describe, it, expect, test } from "vitest";
 import { createSolvedCube, doAlgorithm, mapFaces } from "./cube";
 import { exportState, importScannedState, SOLVED } from "./stateExporter";
-import {
-  CUBE_FACES,
-  type CubeFace,
-  type ScanResult,
-  type StickerColour,
-} from "./types";
+import { type CubeFace, type ScanResult, type StickerColour } from "./types";
 
 describe("exportState", () => {
   it("returns the solved string when solved", () => {
@@ -77,7 +72,7 @@ function stateStringToScanResult({
     });
 
     return faceList;
-  }) as ScanResult;
+  });
 }
 
 describe("importScannedState", () => {
