@@ -18,6 +18,44 @@ export const faceColourMap: Record<CubeFace, StickerColour> = {
   D: "Y",
 };
 
+export const faceAlignmentMessageMap: Record<CubeFace, string> = {
+  U: "front facing down",
+  F: "top facing up",
+  R: "top facing up",
+  B: "top facing up",
+  L: "top facing up",
+  D: "front facing up",
+};
+
+export const directionColourMap: Record<string, StickerColour> = {
+  "1,0,0": "R",
+  "-1,0,0": "O",
+  "0,1,0": "W",
+  "0,-1,0": "Y",
+  "0,0,1": "G",
+  "0,0,-1": "B",
+};
+export const colourDirectionMap: Record<
+  StickerColour,
+  [number, number, number]
+> = {
+  R: [1, 0, 0],
+  O: [-1, 0, 0],
+  W: [0, 1, 0],
+  Y: [0, -1, 0],
+  G: [0, 0, 1],
+  B: [0, 0, -1],
+};
+
+export const directionFaceMap: Record<string, CubeFace> = {
+  "0,1,0": "U",
+  "0,0,1": "F",
+  "1,0,0": "R",
+  "0,0,-1": "B",
+  "-1,0,0": "L",
+  "0,-1,0": "D",
+};
+
 export interface SingleCubeState {
   position: [number, number, number];
   homePosition: [number, number, number];

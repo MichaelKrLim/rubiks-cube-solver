@@ -11,7 +11,7 @@ export function FacePreview({
   scanResult: ScanResult | null;
 }) {
   return (
-    <div key={face} className="flex flex-col items-center gap-2">
+    <div className="flex flex-col items-center gap-2">
       <p className="text-foreground">{face}</p>
       <div className="grid grid-rows-3 grid-cols-3">
         {stickers.map((sticker, j) => {

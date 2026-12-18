@@ -7,21 +7,24 @@ import { captureFrame } from "./captureFrame";
 import { rawScanDatafB } from "./fake";
 import {
   CUBE_FACES,
+  faceAlignmentMessageMap,
   type CubeFace,
   type RawFace,
-  type RGB,
   type ScanResult,
-  type StickerColour,
 } from "../types";
 import { classifyCube } from "./classify";
 import {
-  isComplete,
+  isScannedStateComplete,
   classifiedToCubeState,
   getStringStateFromClassified,
 } from "../cube";
 import { FacePreview } from "./FacePreview";
 
-export function CubeScanner() {
+export function CubeScanner({
+  onImport,
+}: {
+  onImport: (scanResult: ScanResult) => void;
+}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const { videoRef, isStreaming, startCamera, stopCamera } = useCamera();
   const [scannedState, setScannedState] = useState<
@@ -63,7 +66,7 @@ export function CubeScanner() {
   function doClassify() {
     setErrors([]);
     setScanResult(null);
-    if (!isComplete(scannedState)) {
+    if (!isScannedStateComplete(scannedState)) {
       setErrors(["Scan all six faces before classifying"]);
       return;
     }
@@ -79,7 +82,8 @@ export function CubeScanner() {
     <div className="flex flex-col gap-2 items-center bg-black p-4 rounded-3xl min-w-200 min-h-100 ">
       {isStreaming && (
         <p className="text-foreground">
-          Position side {currentSide} inside the grid
+          Position side {currentSide} ({faceAlignmentMessageMap[currentSide]})
+          inside the grid
         </p>
       )}
       <div className="relative w-fit h-fit flex flex-col">
@@ -124,6 +128,17 @@ export function CubeScanner() {
           <Button onClick={doClassify} disabled={facesToScan.length > 0}>
             Classify
           </Button>
+
+          <Button
+            onClick={() => {
+              if (scanResult) {
+                onImport(scanResult);
+              }
+            }}
+            disabled={!scanResult}
+          >
+            Import
+          </Button>
         </div>
       )}
 
@@ -142,6 +157,7 @@ export function CubeScanner() {
           }
           return (
             <FacePreview
+              key={face}
               face={face}
               stickers={stickers}
               scanResult={scanResult}

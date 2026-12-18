@@ -8,7 +8,6 @@ import {
   type CubeFace,
   faceColourMap,
   type RawFace,
-  type StickerColour,
   type FaceMap,
   type ScanResult,
 } from "./types";
@@ -96,7 +95,7 @@ export function doAlgorithm({
   return state;
 }
 
-export function isComplete(
+export function isScannedStateComplete(
   state: Partial<Record<CubeFace, RawFace>>,
 ): state is Record<CubeFace, RawFace> {
   return CUBE_FACES.every((face) => state[face] !== undefined);

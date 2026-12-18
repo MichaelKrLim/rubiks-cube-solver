@@ -573,43 +573,13 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
 };
 
 export const expectedOutputScramble =
-  "ORGGWRYWORBGYGGWBOWYBRRWYOYRBWOBGORGBYYWOBWORGWRYYGBOB";
+  "OWYRWGGRORBGYGGWBOWYBRRWYOYRBWOBGORGBYYWOBWORBOBGYYRWG";
 export const rawScanDataScramble: Record<CubeFace, RawFace> = {
   U: [
     {
-      r: 131,
-      g: 68,
-      b: 60,
-    },
-    {
-      r: 93,
-      g: 43,
-      b: 47,
-    },
-    {
-      r: 52,
-      g: 70,
-      b: 51,
-    },
-    {
-      r: 36,
-      g: 67,
-      b: 55,
-    },
-    {
-      r: 117,
-      g: 117,
-      b: 121,
-    },
-    {
-      r: 91,
-      g: 36,
-      b: 36,
-    },
-    {
-      r: 116,
-      g: 111,
-      b: 60,
+      r: 126,
+      g: 55,
+      b: 40,
     },
     {
       r: 128,
@@ -617,9 +587,39 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 133,
     },
     {
-      r: 126,
-      g: 55,
-      b: 40,
+      r: 116,
+      g: 111,
+      b: 60,
+    },
+    {
+      r: 91,
+      g: 36,
+      b: 36,
+    },
+    {
+      r: 117,
+      g: 117,
+      b: 121,
+    },
+    {
+      r: 36,
+      g: 67,
+      b: 55,
+    },
+    {
+      r: 52,
+      g: 70,
+      b: 51,
+    },
+    {
+      r: 93,
+      g: 43,
+      b: 47,
+    },
+    {
+      r: 131,
+      g: 68,
+      b: 60,
     },
   ],
   F: [
@@ -812,38 +812,8 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
   ],
   D: [
     {
-      r: 39,
-      g: 72,
-      b: 71,
-    },
-    {
-      r: 96,
-      g: 110,
-      b: 130,
-    },
-    {
-      r: 72,
-      g: 35,
-      b: 45,
-    },
-    {
-      r: 92,
-      g: 102,
-      b: 71,
-    },
-    {
-      r: 97,
-      g: 107,
-      b: 75,
-    },
-    {
-      r: 23,
-      g: 64,
-      b: 57,
-    },
-    {
-      r: 10,
-      g: 35,
+      r: 15,
+      g: 38,
       b: 78,
     },
     {
@@ -852,9 +822,39 @@ export const rawScanDataScramble: Record<CubeFace, RawFace> = {
       b: 54,
     },
     {
-      r: 15,
-      g: 38,
+      r: 10,
+      g: 35,
       b: 78,
+    },
+    {
+      r: 23,
+      g: 64,
+      b: 57,
+    },
+    {
+      r: 97,
+      g: 107,
+      b: 75,
+    },
+    {
+      r: 92,
+      g: 102,
+      b: 71,
+    },
+    {
+      r: 72,
+      g: 35,
+      b: 45,
+    },
+    {
+      r: 96,
+      g: 110,
+      b: 130,
+    },
+    {
+      r: 39,
+      g: 72,
+      b: 71,
     },
   ],
 };

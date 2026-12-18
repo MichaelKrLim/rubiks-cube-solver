@@ -1,5 +1,13 @@
-import { Vector3 } from "three";
-import type { SingleCubeState } from "./types";
+import { Matrix4, Quaternion, Vector3 } from "three";
+import {
+  colourDirectionMap,
+  directionColourMap,
+  directionFaceMap,
+  type ScanResult,
+  type SingleCubeState,
+  type StickerColour,
+} from "./types";
+import { rotate } from "three/src/nodes/utils/RotateNode.js";
 
 // front / left / right / back: read as if you turned the cube to look at that face.
 // top: looking down at it, the edge next to back is the top row.
@@ -49,26 +57,18 @@ const bottom: FaceVectors = {
   down: new Vector3(0, 0, -1),
 };
 
-const faces = [front, left, back, right, top, bottom];
-
-const directionColourMap = new Map<string, string>();
-directionColourMap.set("1,0,0", "R");
-directionColourMap.set("-1,0,0", "O");
-directionColourMap.set("0,1,0", "W");
-directionColourMap.set("0,-1,0", "Y");
-directionColourMap.set("0,0,1", "G");
-directionColourMap.set("0,0,-1", "B");
+const faceVectors = [front, left, back, right, top, bottom];
 
 export function exportState(state: SingleCubeState[]) {
   const colours = [];
 
-  for (const face of faces) {
+  for (const faceVector of faceVectors) {
     for (const r of [-1, 0, 1]) {
       for (const c of [-1, 0, 1]) {
-        const faceNormal = face.normal.clone();
+        const faceNormal = faceVector.normal.clone();
         const position = faceNormal
-          .addScaledVector(face.right, c)
-          .addScaledVector(face.down, r);
+          .addScaledVector(faceVector.right, c)
+          .addScaledVector(faceVector.down, r);
 
         const cube = state.find((cube) =>
           new Vector3(...cube.position).equals(position),
@@ -80,7 +80,9 @@ export function exportState(state: SingleCubeState[]) {
 
         const cubeRotation = cube.rotation.clone().invert();
 
-        const homeDirection = face.normal.clone().applyQuaternion(cubeRotation);
+        const homeDirection = faceVector.normal
+          .clone()
+          .applyQuaternion(cubeRotation);
 
         const roundedHomeDirection = new Vector3(
           Math.round(homeDirection.x),
@@ -88,9 +90,8 @@ export function exportState(state: SingleCubeState[]) {
           Math.round(homeDirection.z),
         );
 
-        const faceColour = directionColourMap.get(
-          roundedHomeDirection.toArray().join(","),
-        );
+        const faceColour =
+          directionColourMap[roundedHomeDirection.toArray().join(",")];
 
         if (faceColour == undefined) {
           throw new Error("can't find faceColour");
@@ -107,4 +108,88 @@ export function exportState(state: SingleCubeState[]) {
     throw new Error("export length is not 54");
   }
   return finalState;
+}
+
+interface PlacedSticker {
+  normal: Vector3;
+  colour: StickerColour;
+}
+
+interface ScannedPiece {
+  position: Vector3;
+  stickers: PlacedSticker[];
+}
+
+function getRotation(stickers: PlacedSticker[]): Quaternion {
+  if (stickers.length == 1) {
+    return new Quaternion();
+  }
+  const sticker1 = stickers[0];
+  const sticker2 = stickers[1];
+
+  const firstHome = new Vector3(...colourDirectionMap[sticker1.colour]);
+  const secondHome = new Vector3(...colourDirectionMap[sticker2.colour]);
+  const thirdHome = new Vector3().crossVectors(firstHome, secondHome);
+
+  const axesToHome = new Matrix4().makeBasis(firstHome, secondHome, thirdHome);
+
+  const firstCurrent = sticker1.normal.clone();
+  const secondCurrent = sticker2.normal.clone();
+  const thirdCurrent = new Vector3().crossVectors(firstCurrent, secondCurrent);
+
+  const axesToCurrent = new Matrix4().makeBasis(
+    firstCurrent,
+    secondCurrent,
+    thirdCurrent,
+  );
+
+  const homeToAxes = axesToHome.clone().invert();
+  const homeToCurrent = axesToCurrent.clone().multiply(homeToAxes);
+
+  return new Quaternion().setFromRotationMatrix(homeToCurrent);
+}
+
+export function importScannedState(state: ScanResult): SingleCubeState[] {
+  const pieces: Record<string, ScannedPiece> = {};
+
+  for (const faceVector of faceVectors) {
+    for (const r of [-1, 0, 1]) {
+      for (const c of [-1, 0, 1]) {
+        const faceNormal = faceVector.normal.clone();
+        const position = faceNormal
+          .addScaledVector(faceVector.right, c)
+          .addScaledVector(faceVector.down, r);
+
+        const normalKey = faceVector.normal.toArray().join(",");
+        const positionKey = position.toArray().join(",");
+        const faceLetter = directionFaceMap[normalKey];
+        const index = (r + 1) * 3 + (c + 1);
+
+        if (!pieces[positionKey]) {
+          pieces[positionKey] = { position: position, stickers: [] };
+        }
+        const sticker = state[faceLetter][index];
+        pieces[positionKey].stickers.push({
+          normal: faceVector.normal,
+          colour: sticker,
+        });
+      }
+    }
+  }
+
+  return Object.values(pieces).map((scannedPiece) => {
+    const homePosition = new Vector3();
+    scannedPiece.stickers.forEach((placedSticker) => {
+      const stickerHomeDirection = new Vector3().fromArray(
+        colourDirectionMap[placedSticker.colour],
+      );
+      homePosition.add(stickerHomeDirection);
+    });
+
+    return {
+      position: scannedPiece.position.toArray(),
+      homePosition: homePosition.toArray(),
+      rotation: getRotation(scannedPiece.stickers),
+    };
+  }) as SingleCubeState[];
 }

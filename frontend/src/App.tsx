@@ -6,10 +6,10 @@ import { useState } from "react";
 import { createSolvedCube, turn } from "./cube";
 import { Button } from "../components/ui/button";
 import { movesMap } from "./moves";
-import { exportState } from "./stateExporter";
+import { exportState, importScannedState } from "./stateExporter";
 import { NeutralToneMapping } from "three";
 import { CubeScanner } from "./scanner/CubeScanner";
-import type { ActiveMove, SingleCubeState } from "./types";
+import type { ActiveMove, ScanResult, SingleCubeState } from "./types";
 import { solveCube } from "./api";
 
 function App() {
@@ -45,6 +45,13 @@ function App() {
     } finally {
       setLoadingSolve(false);
     }
+  }
+
+  function onImport(scanResult: ScanResult) {
+    const state = importScannedState(scanResult);
+    setCubeState(state);
+    setQueue([]);
+    setIsScannerOpen(false);
   }
 
   return (
@@ -121,7 +128,7 @@ function App() {
       </div>
       {isScannerOpen && (
         <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 ">
-          <CubeScanner></CubeScanner>
+          <CubeScanner onImport={onImport}></CubeScanner>
         </div>
       )}
     </div>
