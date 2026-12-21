@@ -1,4 +1,4 @@
-import type { ActiveMove } from "./cube";
+import type { ActiveMove } from "./types";
 
 export const movesMap: Map<string, ActiveMove> = new Map();
 

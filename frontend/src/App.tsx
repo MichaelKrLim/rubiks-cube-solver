@@ -3,25 +3,25 @@ import { OrbitControls } from "@react-three/drei";
 import { GizmoHelper, GizmoViewport } from "@react-three/drei";
 import RubiksCube from "./RubiksCube";
 import { useState } from "react";
-import {
-  type SingleCubeState,
-  createSolvedCube,
-  type ActiveMove,
-  turn,
-} from "./cube";
+import { createSolvedCube, turn } from "./cube";
 import { Button } from "../components/ui/button";
 import { movesMap } from "./moves";
-import { exportState } from "./stateExporter";
+import {
+  convertToStateString,
+  convertScanToCubeState,
+} from "./stateConversion";
 import { NeutralToneMapping } from "three";
-
-// NOTE: remove once connected to the API
-const moves = "RUrurFRRuruRUrf";
+import { CubeScanner } from "./scanner/CubeScanner";
+import type { ActiveMove, ScanResult, SingleCubeState } from "./types";
+import { solveCube } from "./api";
 
 function App() {
   const [cubeState, setCubeState] =
     useState<SingleCubeState[]>(createSolvedCube);
-
   const [queue, setQueue] = useState<ActiveMove[]>([]);
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
+  const [error, setError] = useState("");
+  const [loadingSolve, setLoadingSolve] = useState(false);
 
   const activeMove = queue[0] ?? null;
 
@@ -36,6 +36,25 @@ function App() {
       );
       setQueue((q) => q.slice(1));
     }
+  }
+
+  async function getSolution() {
+    setError("");
+    setLoadingSolve(true);
+    try {
+      return await solveCube(convertToStateString(cubeState));
+    } catch (err) {
+      setError(`failed to get solution: ${err}`);
+    } finally {
+      setLoadingSolve(false);
+    }
+  }
+
+  function onImport(scanResult: ScanResult) {
+    const state = convertScanToCubeState(scanResult);
+    setCubeState(state);
+    setQueue([]);
+    setIsScannerOpen(false);
   }
 
   return (
@@ -61,6 +80,11 @@ function App() {
           <GizmoViewport />
         </GizmoHelper>
       </Canvas>
+      {error && (
+        <div className="absolute bottom-18 left-1/2 -translate-x-1/2">
+          <p className="text-destructive">{error}</p>
+        </div>
+      )}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 ">
         {[...movesMap].map(([notation, move]) => {
           return (
@@ -75,9 +99,14 @@ function App() {
           );
         })}
         <Button
-          key="run"
-          onClick={() => {
-            const runMoves = Array.from(moves).flatMap((notation) => {
+          key="solve"
+          disabled={loadingSolve}
+          onClick={async () => {
+            const moves = await getSolution();
+            if (!moves) {
+              return;
+            }
+            const runMoves = Array.from(moves.moves).flatMap((notation) => {
               const move = movesMap.get(notation);
               if (move == undefined) {
                 return [];
@@ -88,18 +117,32 @@ function App() {
             setQueue((q) => [...q, ...runMoves]);
           }}
         >
-          run
+          solve
         </Button>
 
         <Button
-          key="export"
+          key="scanner"
           onClick={() => {
-            exportState(cubeState);
+            setIsScannerOpen(!isScannerOpen);
           }}
         >
-          export
+          {isScannerOpen ? "close" : "open"} scanner
         </Button>
       </div>
+      {isScannerOpen && (
+        <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 ">
+          <CubeScanner
+            onImport={(scanResult: ScanResult) => {
+              setError("");
+              try {
+                onImport(scanResult);
+              } catch (e) {
+                setError(e instanceof Error ? e.message : String(e));
+              }
+            }}
+          ></CubeScanner>
+        </div>
+      )}
     </div>
   );
 }
