@@ -1,5 +1,4 @@
-import type { RGB } from "three";
-import { type Lab } from "../types";
+import { type Lab, type RGB } from "../types";
 
 // euclidean distance in CIELAB space
 export function deltaE(lab1: Lab, lab2: Lab): number {
