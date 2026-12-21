@@ -6,7 +6,10 @@ import { useState } from "react";
 import { createSolvedCube, turn } from "./cube";
 import { Button } from "../components/ui/button";
 import { movesMap } from "./moves";
-import { convertToStateString, convertScanToCubeState } from "./stateExporter";
+import {
+  convertToStateString,
+  convertScanToCubeState,
+} from "./stateConversion";
 import { NeutralToneMapping } from "three";
 import { CubeScanner } from "./scanner/CubeScanner";
 import type { ActiveMove, ScanResult, SingleCubeState } from "./types";

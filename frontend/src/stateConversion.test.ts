@@ -4,7 +4,7 @@ import {
   convertToStateString,
   convertScanToCubeState,
   SOLVED,
-} from "./stateExporter";
+} from "./stateConversion";
 import { type CubeFace, type ScanResult, type StickerColour } from "./types";
 
 describe("exportState", () => {

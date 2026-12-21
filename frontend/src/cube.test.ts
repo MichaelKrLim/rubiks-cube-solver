@@ -1,6 +1,6 @@
 import { describe, it, expect, test } from "vitest";
 import { createSolvedCube, doAlgorithm } from "./cube";
-import { convertToStateString, SOLVED } from "./stateExporter";
+import { convertToStateString, SOLVED } from "./stateConversion";
 
 describe("createSolvedCube", () => {
   it("has 26 pieces", () => {
