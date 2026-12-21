@@ -58,7 +58,7 @@ const bottom: FaceVectors = {
 
 const faceVectors = [front, left, back, right, top, bottom];
 
-export function exportState(state: SingleCubeState[]) {
+export function convertToStateString(state: SingleCubeState[]) {
   const colours = [];
 
   for (const faceVector of faceVectors) {
@@ -148,7 +148,7 @@ function getRotation(stickers: PlacedSticker[]): Quaternion {
   return new Quaternion().setFromRotationMatrix(homeToCurrent);
 }
 
-export function importScannedState(state: ScanResult): SingleCubeState[] {
+export function convertScanToCubeState(state: ScanResult): SingleCubeState[] {
   const pieces: Record<string, ScannedPiece> = {};
 
   for (const faceVector of faceVectors) {

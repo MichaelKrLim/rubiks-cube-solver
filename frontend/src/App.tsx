@@ -6,7 +6,7 @@ import { useState } from "react";
 import { createSolvedCube, turn } from "./cube";
 import { Button } from "../components/ui/button";
 import { movesMap } from "./moves";
-import { exportState, importScannedState } from "./stateExporter";
+import { convertToStateString, convertScanToCubeState } from "./stateExporter";
 import { NeutralToneMapping } from "three";
 import { CubeScanner } from "./scanner/CubeScanner";
 import type { ActiveMove, ScanResult, SingleCubeState } from "./types";
@@ -39,7 +39,7 @@ function App() {
     setError("");
     setLoadingSolve(true);
     try {
-      return await solveCube(exportState(cubeState));
+      return await solveCube(convertToStateString(cubeState));
     } catch (err) {
       setError(`failed to get solution: ${err}`);
     } finally {
@@ -48,7 +48,7 @@ function App() {
   }
 
   function onImport(scanResult: ScanResult) {
-    const state = importScannedState(scanResult);
+    const state = convertScanToCubeState(scanResult);
     setCubeState(state);
     setQueue([]);
     setIsScannerOpen(false);

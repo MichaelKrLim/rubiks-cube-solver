@@ -1,12 +1,16 @@
 import { describe, it, expect, test } from "vitest";
 import { createSolvedCube, doAlgorithm, mapFaces } from "./cube";
-import { exportState, importScannedState, SOLVED } from "./stateExporter";
+import {
+  convertToStateString,
+  convertScanToCubeState,
+  SOLVED,
+} from "./stateExporter";
 import { type CubeFace, type ScanResult, type StickerColour } from "./types";
 
 describe("exportState", () => {
   it("returns the solved string when solved", () => {
     const cube = createSolvedCube();
-    expect(exportState(cube)).toEqual(SOLVED);
+    expect(convertToStateString(cube)).toEqual(SOLVED);
   });
 
   it("returns the expected string when R side is turned", () => {
@@ -14,7 +18,7 @@ describe("exportState", () => {
 
     cube = doAlgorithm({ state: cube, notation: "R" });
 
-    expect(exportState(cube)).toEqual(
+    expect(convertToStateString(cube)).toEqual(
       "GGYGGYGGYOOOOOOOOOWBBWBBWBBRRRRRRRRRWWGWWGWWGYYBYYBYYB",
     );
   });
@@ -24,7 +28,7 @@ describe("exportState", () => {
 
     cube = doAlgorithm({ state: cube, notation: "F" });
 
-    expect(exportState(cube)).toEqual(
+    expect(convertToStateString(cube)).toEqual(
       "GGGGGGGGGOOYOOYOOYBBBBBBBBBWRRWRRWRRWWWWWWOOORRRYYYYYY",
     );
   });
@@ -34,7 +38,7 @@ describe("exportState", () => {
 
     cube = doAlgorithm({ state: cube, notation: "RU" });
 
-    expect(exportState(cube)).toEqual(
+    expect(convertToStateString(cube)).toEqual(
       "RRRGGYGGYGGYOOOOOOOOOWBBWBBWBBRRRRRRWWWWWWGGGYYBYYBYYB",
     );
   });
@@ -44,13 +48,13 @@ describe("exportState", () => {
 
     cube = doAlgorithm({ state: cube, notation: "R" });
 
-    expect(exportState(cube)).toEqual(
+    expect(convertToStateString(cube)).toEqual(
       "GGYGGYGGYOOOOOOOOOWBBWBBWBBRRRRRRRRRWWGWWGWWGYYBYYBYYB",
     );
 
     cube = doAlgorithm({ state: cube, notation: "U" });
 
-    expect(exportState(cube)).toEqual(
+    expect(convertToStateString(cube)).toEqual(
       "RRRGGYGGYGGYOOOOOOOOOWBBWBBWBBRRRRRRWWWWWWGGGYYBYYBYYB",
     );
   });
@@ -79,8 +83,8 @@ function stateStringToScanResult({
 describe("importScannedState", () => {
   it("imports a solved cube string", () => {
     const state = stateStringToScanResult({ state: SOLVED });
-    const cube = importScannedState(state);
-    expect(exportState(cube)).toEqual(SOLVED);
+    const cube = convertScanToCubeState(state);
+    expect(convertToStateString(cube)).toEqual(SOLVED);
   });
 
   test.for(["RUF", "RURU", "FB", "RUrurFRRuruRUrf"])(
@@ -91,10 +95,10 @@ describe("importScannedState", () => {
         notation: notation,
       });
 
-      const exported = exportState(original);
+      const exported = convertToStateString(original);
 
       const state = stateStringToScanResult({ state: exported });
-      const cube = importScannedState(state);
+      const cube = convertScanToCubeState(state);
 
       original.forEach((originalPiece) => {
         const match = cube.find(
@@ -104,7 +108,7 @@ describe("importScannedState", () => {
         expect(match?.homePosition).toEqual(originalPiece.homePosition);
       });
 
-      expect(exportState(cube)).toEqual(exported);
+      expect(convertToStateString(cube)).toEqual(exported);
     },
   );
 });
