@@ -176,7 +176,7 @@ export function convertScanToCubeState(state: ScanResult): SingleCubeState[] {
     }
   }
 
-  return Object.values(pieces).map((scannedPiece) => {
+  const mappedPieces = Object.values(pieces).map((scannedPiece) => {
     const homePosition = new Vector3();
     scannedPiece.stickers.forEach((placedSticker) => {
       const stickerHomeDirection = new Vector3().fromArray(
@@ -191,4 +191,21 @@ export function convertScanToCubeState(state: ScanResult): SingleCubeState[] {
       rotation: getRotation(scannedPiece.stickers),
     };
   });
+
+  const homeList = mappedPieces.map((piece) => {
+    const homeVec = new Vector3().fromArray(piece.homePosition);
+    const posVec = new Vector3().fromArray(piece.position);
+    const expectedPos = homeVec.applyQuaternion(piece.rotation).round();
+    if (!expectedPos.equals(posVec)) {
+      throw new Error("home + rotation doesn't equal position");
+    }
+    return piece.homePosition.join(",");
+  });
+
+  const homeSet = new Set(homeList);
+
+  if (homeSet.size < homeList.length) {
+    throw new Error("invalid cube");
+  }
+  return mappedPieces;
 }

@@ -131,7 +131,16 @@ function App() {
       </div>
       {isScannerOpen && (
         <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 ">
-          <CubeScanner onImport={onImport}></CubeScanner>
+          <CubeScanner
+            onImport={(scanResult: ScanResult) => {
+              setError("");
+              try {
+                onImport(scanResult);
+              } catch (e) {
+                setError(e instanceof Error ? e.message : String(e));
+              }
+            }}
+          ></CubeScanner>
         </div>
       )}
     </div>

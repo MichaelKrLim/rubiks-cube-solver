@@ -5,7 +5,12 @@ import {
   convertScanToCubeState,
   SOLVED,
 } from "./stateConversion";
-import { type CubeFace, type ScanResult, type StickerColour } from "./types";
+import {
+  CUBE_FACES,
+  type CubeFace,
+  type ScanResult,
+  type StickerColour,
+} from "./types";
 
 describe("exportState", () => {
   it("returns the solved string when solved", () => {
@@ -111,4 +116,33 @@ describe("importScannedState", () => {
       expect(convertToStateString(cube)).toEqual(exported);
     },
   );
+
+  test.for([
+    {
+      stateString: "OWYRWGGRORBGYGGWBOWYBRRWYOYRBWOBGORGBYYWOBWOOBRBGYYRWG",
+      exportOrder: [...CUBE_FACES],
+      name: "red and orange swapped",
+    },
+    {
+      stateString: "GGWGGGGGGOOOOOOOOOBBBBBBBBBRRRRRRRRRWWWWWWWWGYYYYYYYYY",
+      name: "corner stickers swapped",
+    },
+    {
+      stateString: "GGGGGGGGGOOOOOOOOOBBBBBBBBBRGRRRRRRRWWWWWWWWWYYYYYYYYY",
+      name: "two white/green edges",
+    },
+  ])("throws on $name", ({ stateString, exportOrder }) => {
+    const state = stateStringToScanResult({
+      state: stateString,
+      exportOrder: exportOrder,
+    });
+    expect(() => convertScanToCubeState(state)).toThrow();
+  });
+
+  it("doesn't throw on a valid cube", () => {
+    const state = stateStringToScanResult({
+      state: SOLVED,
+    });
+    expect(() => convertScanToCubeState(state)).not.toThrow();
+  });
 });
