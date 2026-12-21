@@ -1,6 +1,7 @@
 import { Vector3, type Quaternion } from "three";
 
 export const CUBE_FACES = ["U", "F", "R", "B", "L", "D"] as const;
+export const STATE_STRING_FACES = ["F", "L", "B", "R", "U", "D"] as const;
 export type CubeFace = (typeof CUBE_FACES)[number];
 export const STICKER_COLOURS = ["G", "R", "B", "O", "W", "Y"] as const;
 export type StickerColour = (typeof STICKER_COLOURS)[number];
@@ -45,15 +46,6 @@ export const colourDirectionMap: Record<
   Y: [0, -1, 0],
   G: [0, 0, 1],
   B: [0, 0, -1],
-};
-
-export const directionFaceMap: Record<string, CubeFace> = {
-  "0,1,0": "U",
-  "0,0,1": "F",
-  "1,0,0": "R",
-  "0,0,-1": "B",
-  "-1,0,0": "L",
-  "0,-1,0": "D",
 };
 
 export interface SingleCubeState {

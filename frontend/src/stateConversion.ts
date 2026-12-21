@@ -2,7 +2,8 @@ import { Matrix4, Quaternion, Vector3 } from "three";
 import {
   colourDirectionMap,
   directionColourMap,
-  directionFaceMap,
+  STATE_STRING_FACES,
+  type CubeFace,
   type ScanResult,
   type SingleCubeState,
   type StickerColour,
@@ -56,12 +57,20 @@ const bottom: FaceVectors = {
   down: new Vector3(0, 0, -1),
 };
 
-const faceVectors = [front, left, back, right, top, bottom];
+const faceVectors: Record<CubeFace, FaceVectors> = {
+  F: front,
+  L: left,
+  B: back,
+  R: right,
+  U: top,
+  D: bottom,
+};
 
 export function convertToStateString(state: SingleCubeState[]) {
   const colours = [];
 
-  for (const faceVector of faceVectors) {
+  for (const face of STATE_STRING_FACES) {
+    const faceVector = faceVectors[face];
     for (const r of [-1, 0, 1]) {
       for (const c of [-1, 0, 1]) {
         const faceNormal = faceVector.normal.clone();
@@ -151,7 +160,8 @@ function getRotation(stickers: PlacedSticker[]): Quaternion {
 export function convertScanToCubeState(state: ScanResult): SingleCubeState[] {
   const pieces: Record<string, ScannedPiece> = {};
 
-  for (const faceVector of faceVectors) {
+  for (const face of STATE_STRING_FACES) {
+    const faceVector = faceVectors[face];
     for (const r of [-1, 0, 1]) {
       for (const c of [-1, 0, 1]) {
         const faceNormal = faceVector.normal.clone();
@@ -159,15 +169,13 @@ export function convertScanToCubeState(state: ScanResult): SingleCubeState[] {
           .addScaledVector(faceVector.right, c)
           .addScaledVector(faceVector.down, r);
 
-        const normalKey = faceVector.normal.toArray().join(",");
         const positionKey = position.toArray().join(",");
-        const faceLetter = directionFaceMap[normalKey];
         const index = (r + 1) * 3 + (c + 1);
 
         if (!pieces[positionKey]) {
           pieces[positionKey] = { position: position, stickers: [] };
         }
-        const sticker = state[faceLetter][index];
+        const sticker = state[face][index];
         pieces[positionKey].stickers.push({
           normal: faceVector.normal,
           colour: sticker,

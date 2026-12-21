@@ -1,7 +1,7 @@
 import type { CubeFace, RawFace } from "../types";
 
 export const expectedOutputfB =
-  "RRRWWWRRRGGGGGGGGGYRYYRYYRYBBBBBBBBBWOWWOWWOWOOOYYYOOO";
+  "GGGGGGGGGWOWWOWWOWBBBBBBBBBYRYYRYYRYRRRWWWRRROOOYYYOOO";
 export const rawScanDatafB: Record<CubeFace, RawFace> = {
   U: [
     {
@@ -573,7 +573,7 @@ export const rawScanData2fB: Record<CubeFace, RawFace> = {
 };
 
 export const expectedOutputScramble =
-  "OWYRWGGRORBGYGGWBOWYBRRWYOYRBWOBGORGBYYWOBWORBOBGYYRWG";
+  "RBGYGGWBOBYYWOBWORRBWOBGORGWYBRRWYOYOWYRWGGROBOBGYYRWG";
 export const rawScanDataScramble: Record<CubeFace, RawFace> = {
   U: [
     {

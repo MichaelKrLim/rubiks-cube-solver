@@ -10,6 +10,7 @@ import {
   type RawFace,
   type FaceMap,
   type ScanResult,
+  STATE_STRING_FACES,
 } from "./types";
 
 export function createSolvedCube(): SingleCubeState[] {
@@ -102,7 +103,7 @@ export function isScannedStateComplete(
 }
 
 export function getStringStateFromClassified(classified: ScanResult): string {
-  return CUBE_FACES.map((face) => classified[face].join("")).join("");
+  return STATE_STRING_FACES.map((face) => classified[face].join("")).join("");
 }
 
 export function classifiedToCubeState(

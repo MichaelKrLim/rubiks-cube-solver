@@ -6,8 +6,7 @@ import {
   SOLVED,
 } from "./stateConversion";
 import {
-  CUBE_FACES,
-  type CubeFace,
+  STATE_STRING_FACES,
   type ScanResult,
   type StickerColour,
 } from "./types";
@@ -65,15 +64,9 @@ describe("exportState", () => {
   });
 });
 
-function stateStringToScanResult({
-  state,
-  exportOrder = ["F", "L", "B", "R", "U", "D"],
-}: {
-  state: string;
-  exportOrder?: CubeFace[];
-}): ScanResult {
+function stateStringToScanResult(state: string): ScanResult {
   return mapFaces((face) => {
-    const start = exportOrder.indexOf(face) * 9;
+    const start = STATE_STRING_FACES.indexOf(face) * 9;
     const faceList: StickerColour[] = Array.from(
       state.slice(start, start + 9),
     ).map((sticker) => {
@@ -87,7 +80,7 @@ function stateStringToScanResult({
 
 describe("importScannedState", () => {
   it("imports a solved cube string", () => {
-    const state = stateStringToScanResult({ state: SOLVED });
+    const state = stateStringToScanResult(SOLVED);
     const cube = convertScanToCubeState(state);
     expect(convertToStateString(cube)).toEqual(SOLVED);
   });
@@ -102,7 +95,7 @@ describe("importScannedState", () => {
 
       const exported = convertToStateString(original);
 
-      const state = stateStringToScanResult({ state: exported });
+      const state = stateStringToScanResult(exported);
       const cube = convertScanToCubeState(state);
 
       original.forEach((originalPiece) => {
@@ -119,8 +112,7 @@ describe("importScannedState", () => {
 
   test.for([
     {
-      stateString: "OWYRWGGRORBGYGGWBOWYBRRWYOYRBWOBGORGBYYWOBWOOBRBGYYRWG",
-      exportOrder: [...CUBE_FACES],
+      stateString: "RBGYGGWBOBYYWOBWOORBWOBGORGWYBRRWYOYOWYRWGGROBRBGYYRWG",
       name: "red and orange swapped",
     },
     {
@@ -131,18 +123,13 @@ describe("importScannedState", () => {
       stateString: "GGGGGGGGGOOOOOOOOOBBBBBBBBBRGRRRRRRRWWWWWWWWWYYYYYYYYY",
       name: "two white/green edges",
     },
-  ])("throws on $name", ({ stateString, exportOrder }) => {
-    const state = stateStringToScanResult({
-      state: stateString,
-      exportOrder: exportOrder,
-    });
+  ])("throws on $name", ({ stateString }) => {
+    const state = stateStringToScanResult(stateString);
     expect(() => convertScanToCubeState(state)).toThrow();
   });
 
   it("doesn't throw on a valid cube", () => {
-    const state = stateStringToScanResult({
-      state: SOLVED,
-    });
+    const state = stateStringToScanResult(SOLVED);
     expect(() => convertScanToCubeState(state)).not.toThrow();
   });
 });
