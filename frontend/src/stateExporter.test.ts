@@ -65,11 +65,12 @@ function stateStringToScanResult({
 }): ScanResult {
   return mapFaces((face) => {
     const start = exportOrder.indexOf(face) * 9;
-    const faceList: StickerColour[] = [];
-    Array.from(state.slice(start, start + 9)).forEach((sticker) => {
+    const faceList: StickerColour[] = Array.from(
+      state.slice(start, start + 9),
+    ).map((sticker) => {
       const colour = sticker as StickerColour;
-      faceList.push(colour);
-    });
+      return colour;
+    }) as StickerColour[];
 
     return faceList;
   });
