@@ -9,7 +9,7 @@ export function deltaE(lab1: Lab, lab2: Lab): number {
   );
 }
 
-// converts sRGB (0-255) to CIELAB for accurate human-eye colour comparison
+// converts sRGB (0-255) to CIELAB for accurate colour comparison
 export function rgbToLab({ r, g, b }: RGB): Lab {
   let rLin = r / 255;
   let gLin = g / 255;
