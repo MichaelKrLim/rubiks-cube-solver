@@ -205,7 +205,7 @@ export function convertScanToCubeState(state: ScanResult): SingleCubeState[] {
     const posVec = new Vector3().fromArray(piece.position);
     const expectedPos = homeVec.applyQuaternion(piece.rotation).round();
     if (!expectedPos.equals(posVec)) {
-      throw new Error("home + rotation doesn't equal position");
+      throw new Error("invalid cube: home + rotation doesn't equal position");
     }
     return piece.homePosition.join(",");
   });
@@ -213,7 +213,7 @@ export function convertScanToCubeState(state: ScanResult): SingleCubeState[] {
   const homeSet = new Set(homeList);
 
   if (homeSet.size < homeList.length) {
-    throw new Error("invalid cube");
+    throw new Error("invalid cube: duplicate pieces from classifier");
   }
   return mappedPieces;
 }

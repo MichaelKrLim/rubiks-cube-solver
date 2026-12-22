@@ -79,7 +79,7 @@ export function CubeScanner({
   }
 
   return (
-    <div className="flex flex-col gap-2 items-center bg-black p-4 rounded-3xl min-w-200 min-h-100 ">
+    <div className="flex flex-col gap-4 items-center bg-black p-4 rounded-3xl">
       {isStreaming && facesToScan.length < 1 ? (
         <p className="text-foreground">Scan complete</p>
       ) : (
@@ -128,7 +128,10 @@ export function CubeScanner({
           >
             Reset
           </Button>
-          <Button onClick={doClassify} disabled={facesToScan.length > 0}>
+          <Button
+            onClick={doClassify}
+            disabled={facesToScan.length > 0 || scanResult !== null}
+          >
             Classify
           </Button>
 
@@ -152,22 +155,24 @@ export function CubeScanner({
           </p>
         ))}
 
-      <div className="flex flex-row flex-wrap gap-2">
-        {CUBE_FACES.map((face) => {
-          const stickers = scannedState[face];
-          if (!stickers) {
-            return null;
-          }
-          return (
-            <FacePreview
-              key={face}
-              face={face}
-              stickers={stickers}
-              scanResult={scanResult}
-            />
-          );
-        })}
-      </div>
+      {Object.keys(scannedState).length > 0 && (
+        <div className="flex flex-row flex-wrap gap-2">
+          {CUBE_FACES.map((face) => {
+            const stickers = scannedState[face];
+            if (!stickers) {
+              return null;
+            }
+            return (
+              <FacePreview
+                key={face}
+                face={face}
+                stickers={stickers}
+                scanResult={scanResult}
+              />
+            );
+          })}
+        </div>
+      )}
       {scanResult && (
         <p className="text-foreground">
           {getStringStateFromClassified(scanResult)}
