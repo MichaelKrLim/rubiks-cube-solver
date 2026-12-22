@@ -80,7 +80,9 @@ export function CubeScanner({
 
   return (
     <div className="flex flex-col gap-2 items-center bg-black p-4 rounded-3xl min-w-200 min-h-100 ">
-      {isStreaming && (
+      {isStreaming && facesToScan.length < 1 ? (
+        <p className="text-foreground">Scan complete</p>
+      ) : (
         <p className="text-foreground">
           Position side {currentSide} ({faceAlignmentMessageMap[currentSide]})
           inside the grid
@@ -117,13 +119,14 @@ export function CubeScanner({
           </Button>
           <Button
             onClick={() => {
-              setScannedState(rawScanDatafB);
+              setScannedState({});
+              setScanResult(null);
 
-              setFacesToScan([]);
+              setFacesToScan([...CUBE_FACES]);
             }}
-            disabled={facesToScan.length < 1}
+            disabled={facesToScan.length == CUBE_FACES.length}
           >
-            Load Test Scan
+            Reset
           </Button>
           <Button onClick={doClassify} disabled={facesToScan.length > 0}>
             Classify
