@@ -21,8 +21,10 @@ import {
 import { FacePreview } from "./FacePreview";
 
 export function CubeScanner({
+  onReset,
   onImport,
 }: {
+  onReset: () => void;
   onImport: (scanResult: ScanResult) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -80,13 +82,17 @@ export function CubeScanner({
 
   return (
     <div className="flex flex-col gap-4 items-center bg-black p-4 rounded-3xl">
-      {isStreaming && facesToScan.length < 1 ? (
-        <p className="text-foreground">Scan complete</p>
+      {isStreaming ? (
+        facesToScan.length < 1 ? (
+          <p className="text-foreground">Scan complete</p>
+        ) : (
+          <p className="text-foreground">
+            Position side {currentSide} ({faceAlignmentMessageMap[currentSide]})
+            inside the grid
+          </p>
+        )
       ) : (
-        <p className="text-foreground">
-          Position side {currentSide} ({faceAlignmentMessageMap[currentSide]})
-          inside the grid
-        </p>
+        <p className="text-foreground">Start the camera to scan</p>
       )}
       <div className="relative w-fit h-fit flex flex-col">
         <video
@@ -106,9 +112,6 @@ export function CubeScanner({
       {/* hidden canvas for getting the pixels */}
       <canvas ref={canvasRef} className="hidden" />
 
-      {!isStreaming && (
-        <p className="text-foreground">Start the camera to scan</p>
-      )}
       {!isStreaming ? (
         <Button onClick={startCamera}>Start Camera</Button>
       ) : (
@@ -121,8 +124,8 @@ export function CubeScanner({
             onClick={() => {
               setScannedState({});
               setScanResult(null);
-
               setFacesToScan([...CUBE_FACES]);
+              onReset();
             }}
             disabled={facesToScan.length == CUBE_FACES.length}
           >

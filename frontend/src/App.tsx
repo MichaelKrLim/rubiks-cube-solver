@@ -124,6 +124,7 @@ function App() {
           key="scanner"
           onClick={() => {
             setIsScannerOpen(!isScannerOpen);
+            setError("");
           }}
         >
           {isScannerOpen ? "close" : "open"} scanner
@@ -132,6 +133,9 @@ function App() {
       {isScannerOpen && (
         <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 ">
           <CubeScanner
+            onReset={() => {
+              setError("");
+            }}
             onImport={(scanResult: ScanResult) => {
               setError("");
               try {
