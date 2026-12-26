@@ -1,8 +1,4 @@
-BasedOnStyle: LLVM
+BasedOnStyle: Google
 UseTab: Always
 IndentWidth: 4
 TabWidth: 4
-BreakBeforeBraces: Allman
-AccessModifierOffset: 0
-EmptyLineAfterAccessModifier: Always
-ColumnLimit: 100

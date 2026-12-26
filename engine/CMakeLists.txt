@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.14 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.20 FATAL_ERROR)
 
 project(engine)
 
@@ -11,9 +11,10 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(common
 	src/lib/Enum_map.hpp
-	src/lib/Cube.hpp
+	src/lib/Cube.hpp src/lib/Cube.cpp
 	src/lib/Enums.hpp
 	src/lib/Move.hpp
+	src/lib/Constants.hpp
 )
 
 file(GLOB test_sources CONFIGURE_DEPENDS tests/*.cpp tests/*.hpp tests/*.cc tests/*.h)
@@ -24,6 +25,7 @@ add_executable(tests
 
 add_executable(engine src/main.cpp
 	${common}
+	src/solve.hpp src/solve.cpp
 )
 
 target_compile_options(engine PRIVATE -Wall -Wextra -pedantic -Wfatal-errors)
