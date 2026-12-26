@@ -5,8 +5,8 @@
 #include "Move.hpp"
 
 #include <cstdint>
-#include <random>
-#include <sstream>
+#include <string>
+#include <string_view>
 #include <unordered_map>
 #include <utility>
 
@@ -120,7 +120,7 @@ class Cube
 			return edge_positions;
 		}();
 
-		const auto identify_edge = [&cube_str](const std::array<std::size_t, 2> &to_identify)
+		const auto identify_edge = [&](const std::array<std::size_t, 2> &to_identify)
 		{
 			constexpr static std::string_view solved =
 				"GGGGGGGGGOOOOOOOOOBBBBBBBBBRRRRRRRRRWWWWWWWWWYYYYYYYYY";
@@ -325,4 +325,4 @@ class Cube
 	}();
 };
 
-#endif
+#endif // Cube_hpp_INCLUDED

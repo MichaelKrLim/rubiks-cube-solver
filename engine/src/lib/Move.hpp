@@ -1,5 +1,5 @@
-#ifndef Move_h_INCLUDED
-#define Move_h_INCLUDED
+#ifndef Move_hpp_INCLUDED
+#define Move_hpp_INCLUDED
 
 #include "Enum_map.hpp"
 #include "Enums.hpp"
@@ -49,8 +49,8 @@ constexpr Corner_move_map corner_move_map = []()
 									 Corner::U_top_right};
 	corner_ids[Face::U] = std::array{Corner::U_top_left, Corner::U_top_right,
 									 Corner::U_bottom_right, Corner::U_bottom_left};
-	corner_ids[Face::D] = std::array{Corner::D_bottom_right, Corner::D_bottom_left,
-									 Corner::D_top_left, Corner::D_top_right};
+	corner_ids[Face::D] = std::array{Corner::D_bottom_left, Corner::D_bottom_right, 
+									 Corner::D_top_right, Corner::D_top_left};
 	corner_ids[Face::F] = std::array{Corner::U_bottom_right, Corner::D_bottom_right,
 									 Corner::D_bottom_left, Corner::U_bottom_left};
 

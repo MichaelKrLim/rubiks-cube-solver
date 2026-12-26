@@ -1,6 +1,3 @@
-#include "solve.hpp"
-#include <iostream>
+#include <print>
 
-using namespace std;
-
-int main() { return 0; }
+int main() { std::println("Hello my dearest world!"); }
