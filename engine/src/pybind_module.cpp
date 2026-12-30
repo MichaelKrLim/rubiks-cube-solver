@@ -3,8 +3,7 @@
 
 #include "solve.hpp"
 
-PYBIND11_MODULE(engine_module, m, pybind11::mod_gil_not_used())
-{
+PYBIND11_MODULE(engine_module, m, pybind11::mod_gil_not_used()) {
 	m.doc() = "Finds rubik's cube solutions";
 
 	// required for solve() returns std::optional<std::vector<Move>>
@@ -23,5 +22,7 @@ PYBIND11_MODULE(engine_module, m, pybind11::mod_gil_not_used())
 		.value("b", Move::b)
 		.value("SIZE", Move::size);
 
-	m.def("solve", [](const std::string& state){ return solve(state); }, "returns a nullable list of moves");
+	m.def(
+		"solve", [](const std::string& state) { return solve(state); },
+		"returns a nullable list of moves");
 }
