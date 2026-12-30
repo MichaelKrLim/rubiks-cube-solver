@@ -1,7 +1,10 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator, ValidationError
+
+import engine_module
+
 app = FastAPI()
-from solver_stub import cubesolver
+
 
 class SolveRequest(BaseModel):
     state: str = Field(min_length=54, max_length=54, pattern="^[OGBYWR]+$")
@@ -14,17 +17,24 @@ class SolveRequest(BaseModel):
             raise ValueError("Each color must appear exactly 9 times.")
         return state
 
+
 class SolveResponse(BaseModel):
     # allows an empty string (cube already solved)
     moves: str = Field(pattern="^[RrLlUuDdFfBb]*$")
 
-def run_solver(state):
-    result = cubesolver(state)
-    return SolveResponse(moves=result)
-    
+
+def run_solver(state: str) -> SolveResponse:
+    result = engine_module.solve(state)
+    if result is None:
+        raise RuntimeError("No solution found within search limit")
+    moves = "".join(move.name for move in result)
+    return SolveResponse(moves=moves)
+
+
 @app.get("/")
 def home():
     return "Hello world"
+
 
 @app.post("/solve", response_model=SolveResponse)
 def solve(request: SolveRequest):
