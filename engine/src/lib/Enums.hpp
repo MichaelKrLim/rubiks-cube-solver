@@ -5,6 +5,8 @@
 #include <cstdint>
 #include <utility>
 
+#include "Enum_map.hpp"
+
 // TL -> top layer
 // ML -> middle layer
 // BL -> bottom layer
@@ -50,12 +52,6 @@ constexpr std::array all_corners = {
 
 enum class Move : std::uint64_t { R, r, L, l, U, u, D, d, F, f, B, b, size };
 
-enum class Face : std::uint64_t { R, L, U, D, F, B, size };
-
-constexpr Move clockwise_move(Face face) noexcept {
-	return static_cast<Move>(std::to_underlying(face) * 2);
-}
-
 constexpr Move reverse_of(Move move) noexcept {
 	const auto move_val = std::to_underlying(move);
 	if (move_val % 2 == 0)
@@ -71,7 +67,30 @@ constexpr bool is_anticlockwise(Move move) noexcept {
 constexpr std::array all_moves = {Move::R, Move::r, Move::L, Move::l,
 								  Move::U, Move::u, Move::D, Move::d,
 								  Move::F, Move::f, Move::B, Move::b};
+
+enum class Face : std::uint64_t { R, L, U, D, F, B, size };
+
+constexpr Move clockwise_move(Face face) noexcept {
+	return static_cast<Move>(std::to_underlying(face) * 2);
+}
+
+constexpr Face face_of(Move move) noexcept {
+	// truncates the std::uint64
+	return static_cast<Face>(std::to_underlying(move) / 2);
+}
+
 constexpr std::array all_faces = {Face::R, Face::L, Face::U,
 								  Face::D, Face::F, Face::B};
+
+constexpr auto opposite_face = []() {
+	Enum_map_from_size<Face, Face> opposite_face;
+	opposite_face[Face::R] = Face::L;
+	opposite_face[Face::L] = Face::R;
+	opposite_face[Face::B] = Face::F;
+	opposite_face[Face::F] = Face::B;
+	opposite_face[Face::U] = Face::D;
+	opposite_face[Face::D] = Face::U;
+	return opposite_face;
+}();
 
 #endif	// Enums_hpp_INCLUDED

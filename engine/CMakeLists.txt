@@ -30,7 +30,7 @@ pybind11_add_module(engine_module src/pybind_module.cpp
 	src/solve.hpp src/solve.cpp
 )
 
-target_compile_options(engine_module PRIVATE -Wall -Wextra -pedantic -Wfatal-errors)
+target_compile_options(engine_module PRIVATE -Wall -Wextra -pedantic -Wfatal-errors -O3)
 target_compile_options(tests PRIVATE -Wall -Wextra -pedantic -Wfatal-errors)
 
 target_link_libraries(tests PRIVATE doctest)

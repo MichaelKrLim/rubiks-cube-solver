@@ -13,7 +13,13 @@
 #include "./lib/Enums.hpp"
 
 namespace {
-int search(Cube& cube, std::vector<Move>& moves, int max_depth, int depth = 0, Move last_move = Move::size) {
+struct Move_info {
+	Move move = Move::size;
+	Face face = Face::size;
+};
+
+int search(Cube& cube, std::vector<Move>& moves, int max_depth, int depth = 0,
+		   const Move_info& last_move = {}) {
 	if (cube.solved()) return solved_score;
 
 	if (depth > max_depth) return cube.evaluate();
@@ -29,13 +35,20 @@ int search(Cube& cube, std::vector<Move>& moves, int max_depth, int depth = 0, M
 	int highest_seen_score = -1;
 
 	for (const auto move : current_moves) {
-		if(move == reverse_of(last_move))
-			continue;
+		const auto current_face = face_of(move);
+		if (depth != 0) {
+			if (move == reverse_of(last_move.move)) continue;
+
+			if (current_face == opposite_face[last_move.face] &&
+				current_face > last_move.face)
+				continue;
+		}
 
 		moves.push_back(move);
 		cube.apply(move);
 
-		const int score = search(cube, moves, max_depth, depth + 1, move);
+		const int score = search(cube, moves, max_depth, depth + 1,
+								 Move_info{.move = move, .face = current_face});
 
 		if (score == solved_score) return score;
 
