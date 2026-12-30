@@ -10,7 +10,6 @@
 #include <vector>
 
 #include "./lib/Constants.hpp"
-#include "./lib/Cube.hpp"
 #include "./lib/Enums.hpp"
 
 namespace {

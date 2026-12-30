@@ -2,8 +2,6 @@ cmake_minimum_required(VERSION 3.20 FATAL_ERROR)
 
 project(engine)
 
-include(cmake/CPM.cmake)
-
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -17,20 +15,22 @@ set(common
 	src/lib/Constants.hpp
 )
 
+include(cmake/CPM.cmake)
+CPMAddPackage("gh:pybind/pybind11@3.1.0")
+CPMAddPackage("gh:doctest/doctest@2.5.3")
+
 file(GLOB test_sources CONFIGURE_DEPENDS tests/*.cpp tests/*.hpp tests/*.cc tests/*.h)
 add_executable(tests
 	${test_sources}
 	${common}
 )
 
-add_executable(engine src/main.cpp
+pybind11_add_module(engine_module src/pybind_module.cpp
 	${common}
 	src/solve.hpp src/solve.cpp
 )
 
-target_compile_options(engine PRIVATE -Wall -Wextra -pedantic -Wfatal-errors)
+target_compile_options(engine_module PRIVATE -Wall -Wextra -pedantic -Wfatal-errors)
 target_compile_options(tests PRIVATE -Wall -Wextra -pedantic -Wfatal-errors)
-
-CPMAddPackage("gh:doctest/doctest@2.5.3")
 
 target_link_libraries(tests PRIVATE doctest)
