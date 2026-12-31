@@ -13,7 +13,7 @@
 #include "Enum_map.hpp"
 #include "Enums.hpp"
 
-Cube::Cube(std::string cube_str) : edge_data(0ULL), corner_data(0ULL) {
+Cube::Cube(const std::string& cube_str) : edge_data(0ULL), corner_data(0ULL) {
 	constexpr static Enum_map_from_size<Corner, std::array<std::size_t, 3>>
 		corner_positions = []() {
 			Enum_map_from_size<Corner, std::array<std::size_t, 3>>

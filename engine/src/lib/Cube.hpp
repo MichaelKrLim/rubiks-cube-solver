@@ -25,7 +25,7 @@ constexpr std::uint8_t compute_corner_shift(Corner corner) noexcept {
 class Cube {
    public:
 	Cube() = default;
-	Cube(std::string cube_str);
+	Cube(const std::string& cube_str);
 
 	constexpr bool solved() const noexcept {
 		return edge_data == solved_edges && corner_data == solved_corners;
