@@ -7,6 +7,7 @@
 #include <functional>
 #include <optional>
 #include <print>
+#include <unordered_set>
 #include <vector>
 
 #include "./lib/Constants.hpp"
@@ -18,11 +19,14 @@ struct Move_info {
 	Face face = Face::size;
 };
 
-int search(Cube& cube, std::vector<Move>& moves, int max_depth, int depth = 0,
-		   const Move_info& last_move = {}) {
-	if (cube.solved()) return solved_score;
+bool search(Cube& cube, std::vector<Move>& moves, int max_depth,
+			std::unordered_set<Cube>& seen, int depth = 0,
+			const Move_info& last_move = {}) {
+	if (const auto it = seen.insert(cube); !it.second) return false;
 
-	if (depth > max_depth) return cube.evaluate();
+	if (cube.solved()) return true;
+
+	if (depth > max_depth) return false;
 
 	std::array current_moves(all_moves);
 
@@ -31,8 +35,6 @@ int search(Cube& cube, std::vector<Move>& moves, int max_depth, int depth = 0,
 		c.apply(m);
 		return c.evaluate();
 	});
-
-	int highest_seen_score = -1;
 
 	for (const auto move : current_moves) {
 		const auto current_face = face_of(move);
@@ -47,41 +49,38 @@ int search(Cube& cube, std::vector<Move>& moves, int max_depth, int depth = 0,
 		moves.push_back(move);
 		cube.apply(move);
 
-		const int score = search(cube, moves, max_depth, depth + 1,
-								 Move_info{.move = move, .face = current_face});
+		const int solved =
+			search(cube, moves, max_depth, seen, depth + 1,
+				   Move_info{.move = move, .face = current_face});
 
-		if (score == solved_score) return score;
-
-		highest_seen_score = std::max(highest_seen_score, score);
+		if (solved) return true;
 
 		cube.apply(reverse_of(move));
 		moves.pop_back();
 	}
 
-	return highest_seen_score;
+	return false;
 }
 }  // namespace
 
 std::optional<std::vector<Move>> solve(Cube cube) {
+	// TODO: make `seen` unordered_map from Cube -> depth so we don't overprune.
+	std::unordered_set<Cube> seen;
+
 	std::vector<Move> moves;
 
 	moves.reserve(100);
 
-	int best_found_score_so_far = cube.evaluate();
-
 	for (std::size_t current_depth = 0; current_depth < max_depth;
 		 ++current_depth) {
 		moves.clear();
+		seen.clear();
 
 		std::println(stderr, "Reached depth: {}", current_depth);
 
-		best_found_score_so_far = search(cube, moves, current_depth);
+		bool solved = search(cube, moves, current_depth, seen);
 
-		if (best_found_score_so_far == solved_score) {
-			std::println(stderr, "Found the highest score at depth {}",
-						 current_depth);
-			return moves;
-		}
+		if (solved) return moves;
 	}
 
 	return std::nullopt;

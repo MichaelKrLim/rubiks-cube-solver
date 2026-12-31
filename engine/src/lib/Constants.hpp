@@ -1,10 +1,7 @@
 #ifndef Constants_hpp_INCLUDED
 #define Constants_hpp_INCLUDED
 
-#include <limits>
-
-constexpr int solved_score = std::numeric_limits<int>::max();
 constexpr int score_safety_margin = 5;
-constexpr int max_depth = 8;
+constexpr int max_depth = 100;
 
 #endif	// Constants_hpp_INCLUDED

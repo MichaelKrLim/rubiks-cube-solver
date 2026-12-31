@@ -33,6 +33,8 @@ class Cube {
 	Cube() = default;
 	Cube(const std::string& cube_str);
 
+	constexpr bool operator==(const Cube& rhs) const noexcept = default;
+
 	constexpr bool solved() const noexcept {
 		return edge_data == solved_edges && corner_data == solved_corners;
 	}
@@ -48,7 +50,8 @@ class Cube {
 		const auto& corners = corner_move_map[move];
 		rotate_four_vertices(corners);
 
-		if (!(move == Move::U || move == Move::u || move == Move::D || move == Move::d))
+		if (!(move == Move::U || move == Move::u || move == Move::D ||
+			  move == Move::d))
 			update_corner_orientation(corners);
 	}
 	static constexpr Cube cube_after(const Cube& cube, Move move) noexcept {
@@ -117,8 +120,8 @@ class Cube {
 			overwritten = temp;
 		}
 	}
-	constexpr void update_corner_orientation(const std::array<Corner, 4>& corners)
-	{
+	constexpr void update_corner_orientation(
+		const std::array<Corner, 4>& corners) {
 		for (std::size_t i = 0; i < corners.size(); ++i) {
 			const auto change_in_orientation = i % 2 == 0 ? 1 : 2;
 
@@ -128,8 +131,8 @@ class Cube {
 			std::uint8_t orientation_id = old_data >> 3;
 			std::uint8_t new_orientation_id =
 				(orientation_id + change_in_orientation) % 3;
-			std::uint8_t new_data =
-				(old_data & 0b00111) | new_orientation_id << 3;
+			std::uint8_t new_data = (old_data & 0b00111) | new_orientation_id
+															   << 3;
 			set_data(destination, new_data);
 		}
 	}
@@ -162,6 +165,19 @@ class Cube {
 		}
 		return solved;
 	}();
+
+	friend std::hash<Cube>;
 };
+
+namespace std {
+template <>
+struct hash<Cube> {
+	std::size_t operator()(const Cube& cube) const {
+		// throw away 18 bits of each to fit in std::uint64. move the edge_data
+		// to the msb.
+		return (cube.edge_data << (4 + 18)) | (cube.corner_data >> 18);
+	}
+};
+}  // namespace std
 
 #endif	// Cube_hpp_INCLUDED
