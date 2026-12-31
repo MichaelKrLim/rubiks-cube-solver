@@ -14,11 +14,17 @@ constexpr auto single_corner_data_bit_width = 5;
 constexpr auto single_edge_data_bit_width = 5;
 constexpr std::uint64_t mask = 0b11111ULL;
 
-constexpr std::uint8_t compute_edge_shift(Edge edge) noexcept {
+constexpr std::uint64_t compute_edge_shift(Edge edge) noexcept {
 	return std::to_underlying(edge) * single_edge_data_bit_width;
 }
-constexpr std::uint8_t compute_corner_shift(Corner corner) noexcept {
+constexpr std::uint64_t compute_corner_shift(Corner corner) noexcept {
 	return std::to_underlying(corner) * single_corner_data_bit_width;
+}
+constexpr std::uint64_t compute_edge_orientation_mask(Face face) {
+	std::uint64_t bits_to_toggle = 0ULL;
+	for (Edge edge : edge_move_map[clockwise_move(face)])
+		bits_to_toggle |= (0b10000ULL << detail::compute_edge_shift(edge));
+	return bits_to_toggle;
 }
 };	// namespace detail
 
@@ -33,51 +39,17 @@ class Cube {
 	// TODO: potentially switch to triple swap
 	constexpr void apply(Move move) noexcept {
 		const auto& edges = edge_move_map[move];
-		std::uint8_t overwritten = get_data_of(edges.front());
-		for (std::size_t i = 0; i < edges.size(); ++i) {
-			const auto destination_index = (i + 1) % edges.size();
-			const Edge to = edges[destination_index];
-			std::uint8_t temp = get_data_of(to);
-			set_data(to, overwritten);
-			overwritten = temp;
-		}
+		rotate_four_vertices(edges);
 
-		const bool is_F_or_B = move == Move::F || move == Move::f ||
-							   move == Move::B || move == Move::b;
-		if (is_F_or_B) {
-			std::uint64_t bits_to_toggle = 0ULL;
-			for (std::size_t i = 0; i < edges.size(); ++i)
-				bits_to_toggle |=
-					(0b10000ULL << detail::compute_edge_shift(edges[i]));
-			edge_data ^= bits_to_toggle;
-		}
+		if (move == Move::F || move == Move::f) flip_orientation<Face::F>();
+
+		if (move == Move::B || move == Move::b) flip_orientation<Face::B>();
 
 		const auto& corners = corner_move_map[move];
-		overwritten = get_data_of(corners.front());
-		for (std::size_t i = 0; i < corners.size(); ++i) {
-			const auto destination_index = (i + 1) % corners.size();
-			const Corner to = corners[destination_index];
-			std::uint8_t temp = get_data_of(to);
-			set_data(to, overwritten);
-			overwritten = temp;
-		}
+		rotate_four_vertices(corners);
 
-		if (is_F_or_B || move == Move::L || move == Move::l ||
-			move == Move::R || move == Move::r) {
-			for (std::size_t i = 0; i < corners.size(); ++i) {
-				const auto change_in_orientation = i % 2 == 0 ? 1 : 2;
-
-				const auto destination_index = (i + 1) % corners.size();
-				Corner destination = corners[destination_index];
-				std::uint8_t old_data = get_data_of(destination);
-				std::uint8_t orientation_id = old_data >> 3;
-				std::uint8_t new_orientation_id =
-					(orientation_id + change_in_orientation) % 3;
-				std::uint8_t new_data =
-					(old_data & 0b00111) | new_orientation_id << 3;
-				set_data(destination, new_data);
-			}
-		}
+		if (!(move == Move::U || move == Move::u || move == Move::D || move == Move::d))
+			update_corner_orientation(corners);
 	}
 	static constexpr Cube cube_after(const Cube& cube, Move move) noexcept {
 		Cube moved(cube);
@@ -108,11 +80,11 @@ class Cube {
 	}
 
    private:
-	constexpr std::uint8_t get_data_of(Edge edge) const noexcept {
+	constexpr std::uint64_t get_data_of(Edge edge) const noexcept {
 		const auto shift = detail::compute_edge_shift(edge);
 		return (edge_data & (detail::mask << shift)) >> shift;
 	}
-	constexpr std::uint8_t get_data_of(Corner corner) const noexcept {
+	constexpr std::uint64_t get_data_of(Corner corner) const noexcept {
 		const auto shift = detail::compute_corner_shift(corner);
 		return (corner_data & (detail::mask << shift)) >> shift;
 	}
@@ -126,6 +98,40 @@ class Cube {
 		const auto shift = detail::compute_corner_shift(corner);
 		corner_data &= ~(detail::mask << shift);
 		corner_data |= (std::uint64_t{single_corner_data} << shift);
+	}
+	template <Face face>
+	constexpr void flip_orientation() {
+		static constexpr auto mask =
+			detail::compute_edge_orientation_mask(face);
+		edge_data ^= mask;
+	}
+	template <typename Vertex>
+		requires std::is_same_v<Vertex, Corner> || std::is_same_v<Vertex, Edge>
+	constexpr void rotate_four_vertices(const std::array<Vertex, 4>& vertices) {
+		std::uint64_t overwritten = get_data_of(vertices.front());
+		for (std::size_t i = 0; i < vertices.size(); ++i) {
+			const auto destination_index = (i + 1) % vertices.size();
+			const Vertex to = vertices[destination_index];
+			std::uint64_t temp = get_data_of(to);
+			set_data(to, overwritten);
+			overwritten = temp;
+		}
+	}
+	constexpr void update_corner_orientation(const std::array<Corner, 4>& corners)
+	{
+		for (std::size_t i = 0; i < corners.size(); ++i) {
+			const auto change_in_orientation = i % 2 == 0 ? 1 : 2;
+
+			const auto destination_index = (i + 1) % corners.size();
+			Corner destination = corners[destination_index];
+			std::uint8_t old_data = get_data_of(destination);
+			std::uint8_t orientation_id = old_data >> 3;
+			std::uint8_t new_orientation_id =
+				(orientation_id + change_in_orientation) % 3;
+			std::uint8_t new_data =
+				(old_data & 0b00111) | new_orientation_id << 3;
+			set_data(destination, new_data);
+		}
 	}
 
 	// both edges and corners are ordered in the same way as their enums, wasted
