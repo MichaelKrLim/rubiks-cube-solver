@@ -1,3 +1,2 @@
-
 def cubesolver(state):
-    return("RrUuddLL")
+    return "RUrurFRRuruRUrf"  # t perm

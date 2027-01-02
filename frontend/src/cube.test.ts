@@ -1,6 +1,6 @@
 import { describe, it, expect, test } from "vitest";
 import { createSolvedCube, doAlgorithm } from "./cube";
-import { exportState, SOLVED } from "./stateExporter";
+import { convertToStateString, SOLVED } from "./stateConversion";
 
 describe("createSolvedCube", () => {
   it("has 26 pieces", () => {
@@ -16,7 +16,7 @@ describe("doAlgorithm", () => {
       cube = doAlgorithm({ state: cube, notation: "R" });
     }
 
-    expect(exportState(cube)).toEqual(SOLVED);
+    expect(convertToStateString(cube)).toEqual(SOLVED);
   });
 
   it("gives the solved cube when undoing a move", () => {
@@ -24,7 +24,7 @@ describe("doAlgorithm", () => {
 
     cube = doAlgorithm({ state: cube, notation: "Rr" });
 
-    expect(exportState(cube)).toEqual(SOLVED);
+    expect(convertToStateString(cube)).toEqual(SOLVED);
   });
 
   test.for([
@@ -41,6 +41,6 @@ describe("doAlgorithm", () => {
       cube = doAlgorithm({ state: cube, notation: alg });
     }
 
-    expect(exportState(cube)).toEqual(SOLVED);
+    expect(convertToStateString(cube)).toEqual(SOLVED);
   });
 });

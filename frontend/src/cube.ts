@@ -1,23 +1,17 @@
 import { Vector3, Quaternion } from "three";
 import { movesMap } from "./moves";
-
-export interface SingleCubeState {
-  position: [number, number, number];
-  homePosition: [number, number, number];
-  rotation: Quaternion;
-}
-
-export interface ActiveMove {
-  axis: 0 | 1 | 2;
-  layer: -1 | 0 | 1;
-  direction: 1 | -1;
-}
-
-export const axes = [
-  new Vector3(1, 0, 0),
-  new Vector3(0, 1, 0),
-  new Vector3(0, 0, 1),
-];
+import {
+  type SingleCubeState,
+  type ActiveMove,
+  axes,
+  CUBE_FACES,
+  type CubeFace,
+  faceColourMap,
+  type RawFace,
+  type FaceMap,
+  type ScanResult,
+  STATE_STRING_FACES,
+} from "./types";
 
 export function createSolvedCube(): SingleCubeState[] {
   const positions: SingleCubeState[] = [];
@@ -100,4 +94,32 @@ export function doAlgorithm({
   });
 
   return state;
+}
+
+export function isScannedStateComplete(
+  state: Partial<Record<CubeFace, RawFace>>,
+): state is Record<CubeFace, RawFace> {
+  return CUBE_FACES.every((face) => state[face] !== undefined);
+}
+
+export function getStringStateFromClassified(classified: ScanResult): string {
+  return STATE_STRING_FACES.map((face) => classified[face].join("")).join("");
+}
+
+export function classifiedToCubeState(
+  classifiedState: Record<CubeFace, CubeFace[]>,
+) {
+  return mapFaces((face) =>
+    classifiedState[face].map((centreFace) => {
+      return faceColourMap[centreFace];
+    }),
+  );
+}
+
+export function mapFaces<T>(fn: (face: CubeFace) => T): FaceMap<T> {
+  return Object.fromEntries(
+    CUBE_FACES.map((face) => {
+      return [face, fn(face)];
+    }),
+  ) as FaceMap<T>;
 }
